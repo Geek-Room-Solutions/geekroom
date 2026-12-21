@@ -12,6 +12,8 @@ import type { Metadata } from "next";
 import { faqs } from "@/data/site";
 import { stat } from "@/data/stats";
 import { JsonLd, ORG_SUMMARY, faqLd } from "@/lib/jsonld";
+import { spacesEvents } from "@/lib/spaces";
+import { eventsByDate, isLiveNow } from "@/data/events";
 
 // The home page answers "what is Geek Room": a title and description people actually search with.
 export const metadata: Metadata = {
@@ -21,11 +23,16 @@ export const metadata: Metadata = {
 };
 // import JoinCta from "@/components/ui/JoinCta";
 
-export default function Home() {
+// Live events come from Spaces, so the page is rebuilt every 5 minutes.
+export const revalidate = 300;
+
+export default async function Home() {
+  // Spaces hackathons, then events run elsewhere (e.g. on Unstop) while they're still live.
+  const live = [...(await spacesEvents()), ...eventsByDate.filter((e) => isLiveNow(e))];
   return (
     <>
       <Hero />
-      <FeaturedEvents />
+      <FeaturedEvents live={live} />
       <Offerings />
       <Impact />
       <Story />

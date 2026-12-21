@@ -32,6 +32,8 @@ export type EventItem = {
   location?: string;
   image: string;
   register?: { label: string; url: string };
+  /** Where the ticket links when the event lives elsewhere (Spaces); default /event/<slug>. */
+  href?: string;
   /** Short bullet highlights shown above the description */
   highlights?: string[];
   /** A live countdown on the event page, e.g. to registration closing. ISO date, end of day IST. */
@@ -47,7 +49,6 @@ export const events: EventItem[] = [
     slug: "infer-a-thon",
     deadline: { iso: "2026-12-05", label: "Registration closes in" },
     kind: "Global Hackathon",
-    status: "live",
     iso: "2026-12-05",
     city: "Online",
     code: "WEB",
@@ -81,7 +82,6 @@ export const events: EventItem[] = [
   {
     slug: "vibeathon-2nd-brain-labs",
     kind: "Vibe-a-thon",
-    status: "live",
     iso: "2026-11-04",
     city: "Online",
     code: "WEB",
@@ -110,7 +110,6 @@ export const events: EventItem[] = [
     slug: "global-ai-hackathon",
     deadline: { iso: "2026-11-29", label: "Judging round in" },
     kind: "Global Hackathon",
-    status: "live",
     iso: "2026-10-09",
     city: "Global",
     code: "GLB",
@@ -629,6 +628,15 @@ export const kindLabel = (e: EventItem) => [e.kind, ...(e.alsoIn ?? [])].join(" 
 
 /** Events sorted newest first, with undated upcoming events ahead of everything */
 export const eventsByDate = [...events].sort((a, b) => Number(!b.iso) - Number(!a.iso) || b.iso.localeCompare(a.iso));
+
+/**
+ * Live right now: marked live and, when it has a deadline, not past the end of that day (IST),
+ * so a ticket stops saying "Live" on its own once registration or judging closes.
+ */
+export function isLiveNow(event: EventItem, now = new Date()) {
+  if (event.status !== "live") return false;
+  return !event.deadline || now <= new Date(`${event.deadline.iso}T23:59:59+05:30`);
+}
 
 export function formatChip(iso: string, approx = false) {
   if (!iso) return { day: "TBA", month: "", year: "", label: "Dates TBA" };

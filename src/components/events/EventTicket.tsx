@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { barcode, formatChip, kindLabel, type EventItem } from "@/data/events";
+import { barcode, formatChip, isLiveNow, kindLabel, type EventItem } from "@/data/events";
 
 /** Slash angle of the </> mark, reused for the image cut. */
 const SLASH = "polygon(0 0, 100% 0, 84% 100%, 0 100%)";
@@ -25,11 +25,12 @@ export default function EventTicket({
 }) {
   const chip = formatChip(event.iso, event.approx);
   const bars = barcode(event.slug);
+  const live = isLiveNow(event);
 
   return (
     <div className={`@container ${className}`}>
       <Link
-        href={`/event/${event.slug}`}
+        href={event.href ?? `/event/${event.slug}`}
         data-ticket
         className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-paper text-ink @2xl:flex-row"
       >
@@ -66,7 +67,7 @@ export default function EventTicket({
           </div>
           <span className="absolute left-4 top-4 flex gap-1.5">
             <span className="rounded-full bg-ink px-3 py-1.5 font-mono text-xs text-paper">{kindLabel(event)}</span>
-            {event.status === "live" && (
+            {live && (
               <span className="flex items-center gap-1.5 rounded-full bg-orange px-3 py-1.5 font-mono text-xs text-ink">
                 <span className="relative flex size-2">
                   <span className="absolute inset-0 animate-ping rounded-full bg-ink/60" />
@@ -156,7 +157,7 @@ export default function EventTicket({
           </svg>
 
           <span className="hidden font-mono text-xs text-ink/60 @2xl:block">
-            {event.status === "live" && event.register?.label.startsWith("Register") ? "Register →" : "View event →"}
+            {(live || event.status === "upcoming") && event.register?.label.startsWith("Register") ? "Register →" : "View event →"}
           </span>
         </div>
       </Link>

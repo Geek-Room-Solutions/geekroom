@@ -137,7 +137,6 @@ export default function Navbar() {
           className="btn-primary hidden !py-2.5 lg:inline-flex"
         >
           Spaces
-          <span className="rounded-full bg-ink px-1.5 py-px text-[9px] leading-tight font-semibold tracking-[0.06em] text-orange">Beta</span>
           <ArrowUpRight className="size-3.5" />
         </a>
 
@@ -198,7 +197,6 @@ export default function Navbar() {
               </a>
               <a href={site.spaces} target="_blank" rel="noopener noreferrer" className="btn-primary justify-center">
                 Spaces
-                <span className="rounded-full bg-ink px-1.5 py-px text-[9px] leading-tight font-semibold tracking-[0.06em] text-orange">Beta</span>
                 <ArrowUpRight className="size-3.5" />
               </a>
             </div>
