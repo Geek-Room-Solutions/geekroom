@@ -27,8 +27,11 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 export default async function Home() {
-  // Spaces hackathons, then events run elsewhere (e.g. on Unstop) while they're still live.
-  const live = [...(await spacesEvents()), ...eventsByDate.filter((e) => isLiveNow(e))];
+  // Spaces hackathons and events run elsewhere (e.g. on Unstop) while they're live: running
+  // events first, then upcoming ones, each newest first (sort is stable).
+  const live = [...(await spacesEvents()), ...eventsByDate.filter((e) => isLiveNow(e))].sort(
+    (a, b) => Number(b.status === "live") - Number(a.status === "live"),
+  );
   return (
     <>
       <Hero />
