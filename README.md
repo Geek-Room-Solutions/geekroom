@@ -115,13 +115,8 @@ npm run build
 
 Check affected pages at mobile and desktop widths, keyboard navigation, reduced-motion behavior, and event links. For contact form changes, verify that the email draft contains the entered details.
 
-Deploy using Cloudflare Workers with OpenNext and the static-assets cache:
-
-```bash
-npm ci
-npm run cf:build
-npx wrangler deploy
-```
+Vercel (the Geek Room team's `geekroom` project) deploys every push to `main` to
+www.geekroom.co.in (geekroom.co.in redirects there) and every pull request to a preview URL.
 
 ## Contributing
 
