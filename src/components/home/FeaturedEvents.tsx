@@ -5,23 +5,23 @@ import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import SectionHead from "@/components/ui/SectionHead";
 import EventTicket from "@/components/events/EventTicket";
-import { eventsByDate, formatChip } from "@/data/events";
+import { eventsByDate, formatChip, type EventItem } from "@/data/events";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import { EASE_EXPO, reveal } from "@/lib/motion";
 
-// Only what's live, newest first. When nothing is live, the four most recent events instead.
-const live = eventsByDate.filter((e) => e.status === "live");
-const track = live.length ? live : eventsByDate.filter((e) => e.iso && e.status !== "upcoming").slice(0, 4);
-const isLive = live.length > 0;
-// Stops sit at even steps along the axis; a single event sits in the middle
-const pos = (i: number) => (track.length > 1 ? i / (track.length - 1) : 0.5);
+// When nothing is live, the four most recent events instead.
+const recent = eventsByDate.filter((e) => e.iso && e.status !== "upcoming").slice(0, 4);
 
 /**
  * "Signal track": on desktop the section pins and scroll drives a horizontal run of
  * tickets while a playhead travels a real date axis. On small screens tickets stack
  * and swing into place as they scroll through.
  */
-export default function FeaturedEvents() {
+export default function FeaturedEvents({ live }: { live: EventItem[] }) {
+  const track = live.length ? live : recent;
+  const isLive = live.length > 0;
+  // Stops sit at even steps along the axis; a single event sits in the middle
+  const pos = (i: number) => (track.length > 1 ? i / (track.length - 1) : 0.5);
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const activeRef = useRef(0);
