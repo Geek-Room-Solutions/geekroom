@@ -14,6 +14,7 @@ type Program = {
   startDate: string;
   endDate: string;
   registrationDeadline?: string | null;
+  registrationsPaused?: boolean;
   banner: string;
 };
 
@@ -42,9 +43,9 @@ function toEvent(p: Program, now: Date): EventItem {
 }
 
 /**
- * Every hackathon on Spaces that hasn't ended, soonest first, as event tickets that link to
- * Spaces. Read fresh every 5 minutes; if Spaces can't be reached, the list is empty and the
- * page still renders.
+ * Every hackathon on Spaces that hasn't ended and is taking registrations (paused ones, e.g.
+ * still under review, stay off), newest first, as event tickets that link to Spaces. Read fresh
+ * every 5 minutes; if Spaces can't be reached, the list is empty and the page still renders.
  */
 export async function spacesEvents(now = new Date()): Promise<EventItem[]> {
   try {
@@ -52,8 +53,8 @@ export async function spacesEvents(now = new Date()): Promise<EventItem[]> {
     if (!res.ok) return [];
     const { programs } = (await res.json()) as { programs: Program[] };
     return programs
-      .filter((p) => new Date(p.endDate) > now)
-      .sort((a, b) => a.startDate.localeCompare(b.startDate))
+      .filter((p) => new Date(p.endDate) > now && !p.registrationsPaused)
+      .sort((a, b) => b.startDate.localeCompare(a.startDate))
       .map((p) => toEvent(p, now));
   } catch {
     return [];
