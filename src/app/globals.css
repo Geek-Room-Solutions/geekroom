@@ -7,6 +7,9 @@
  * Typographic accent comes from the Anybody width axis, not from colour tricks.
  */
 :root {
+  --font-anybody: "Anybody Variable";
+  --font-jetbrains: "JetBrains Mono Variable";
+  --font-schibsted: "Schibsted Grotesk Variable";
   --ink: #0d0e0c;
   --ink-2: #151714;
   --ink-3: #1e201c;

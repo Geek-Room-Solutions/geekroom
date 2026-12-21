@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Anybody, JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import "@fontsource-variable/anybody/wdth.css";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/schibsted-grotesk";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
@@ -12,23 +14,6 @@ import { DOOMSDAY_ENDS_AT } from "@/lib/doomsday";
 import "./globals.css";
 import { stat } from "@/data/stats";
 import { JsonLd, organizationLd } from "@/lib/jsonld";
-
-// Anybody exposes a width axis (50–150%) that the display type and scroll animations lean on
-const anybody = Anybody({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-anybody",
-});
-
-const schibsted = Schibsted_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-schibsted",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.geekroom.co.in"),
@@ -68,7 +53,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${anybody.variable} ${schibsted.variable} ${jetbrains.variable}`}>
+      <body>
         <JsonLd data={organizationLd()} />
         <ThemeProvider>
         <Link href="#main-content" className="skip-link">Skip to content</Link>

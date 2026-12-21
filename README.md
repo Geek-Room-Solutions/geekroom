@@ -8,7 +8,7 @@ The website for **Geek Room**, a community of developers, students, founders, an
 
 - Event catalogue with category filters, individual event pages, and registration links.
 - Community highlights, team profiles, speakers, and partner showcases.
-- Contact form powered by Resend and protected with Cloudflare Turnstile.
+- Contact form opens a prefilled email draft.
 - Responsive layouts, scroll-driven animation, and optional 3D decoration.
 - Generated sitemap, social preview images, and a custom 404 page.
 
@@ -18,21 +18,19 @@ The website for **Geek Room**, a community of developers, students, founders, an
 - **Styling:** Tailwind CSS v4.
 - **Animation:** GSAP, Motion, and Lenis.
 - **3D:** Three.js, React Three Fiber, and Drei.
-- **Email:** Resend, with server-side validation and Cloudflare Turnstile.
 
 ## Local development
 
 Use Node.js 20 or later and npm. The repository includes `package-lock.json`; use npm to keep dependency resolution consistent.
 
 ```bash
-git clone https://github.com/namannn04/geekroom.git
+git clone https://github.com/Geek-Room-Solutions/geekroom.git
 cd geekroom
 npm ci
-cp .env.example .env.local
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Configure the environment variables below to enable contact form submissions.
+Open [localhost:3000](http://localhost:3000).
 
 ### Available commands
 
@@ -41,28 +39,12 @@ Open [localhost:3000](http://localhost:3000). Configure the environment variable
 - `npm run start` — serve the production build after building.
 - `npm run lint` — run ESLint.
 
-## Environment configuration
-
-Use `.env.example` as the reference for `.env.local` and your deployment environment.
-
-- **`RESEND_API_KEY`** — server-side API key used to send contact emails.
-- **`CONTACT_TO_EMAIL`** — inbox that receives enquiries.
-- **`CONTACT_FROM_EMAIL`** — sender on a domain verified in Resend, such as `Geek Room Website <team@geekroom.co.in>`.
-- **`NEXT_PUBLIC_TURNSTILE_SITE_KEY`** — public Cloudflare Turnstile widget key.
-- **`TURNSTILE_SECRET_KEY`** — server-side Turnstile verification secret.
-- **`CONTACT_ALLOWED_ORIGINS`** — optional comma-separated origins allowed to submit the form. When omitted, origins must match the request host.
-
-Keep API keys and server-side secrets out of source control. Only the Turnstile site key should use the `NEXT_PUBLIC_` prefix. For local form testing, use Turnstile credentials suitable for your development hostname.
-
-The contact endpoint validates fields and Turnstile tokens, checks request origins and size, includes a honeypot, and limits requests per IP within each server instance.
-
 ## Project structure
 
 ```text
 public/images/             Brand, event, team, speaker, and partner assets
 src/
-  app/                     Pages, metadata, and API routes
-    api/contact/           Contact form endpoint
+  app/                     Pages and metadata
     case-studies/[slug]/   Individual case study pages
     event/[slug]/          Individual event pages
     partners/wayzyy/       Wayzyy partner page
@@ -94,7 +76,7 @@ src/
 - `/partners/wayzyy` — Wayzyy partnership details.
 - `/brochure` — community brochure.
 - `/contact-us` — enquiry form and contact channels.
-- `/thank-you` — contact submission confirmation.
+- `/thank-you` — contact acknowledgement.
 
 ## Updating content
 
@@ -131,14 +113,14 @@ npm run lint
 npm run build
 ```
 
-Check affected pages at mobile and desktop widths, keyboard navigation, reduced-motion behavior, and event links. For contact form changes, verify both successful submissions and validation failures with configured credentials.
+Check affected pages at mobile and desktop widths, keyboard navigation, reduced-motion behavior, and event links. For contact form changes, verify that the email draft contains the entered details.
 
-Deploy to a platform that supports Next.js with a Node.js server runtime. The contact API requires server-side execution. Configure environment variables on the deployment platform, then build and start with:
+Deploy using Cloudflare Workers with OpenNext and the static-assets cache:
 
 ```bash
 npm ci
-npm run build
-npm run start
+npm run cf:build
+npx wrangler deploy
 ```
 
 ## Contributing
