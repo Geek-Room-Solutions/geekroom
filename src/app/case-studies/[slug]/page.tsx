@@ -7,6 +7,7 @@ import SectionHead from "@/components/ui/SectionHead";
 import VideoCard from "@/components/services/VideoCard";
 import QuarterInReview from "@/components/case-studies/QuarterInReview";
 import Vibeathon from "@/components/case-studies/vibeathon";
+import Inferathon from "@/components/case-studies/inferathon";
 import { caseStudies, getCaseStudy } from "@/data/caseStudies";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -40,6 +41,14 @@ export default async function CaseStudyPage({ params }: Props) {
     return (
       <>
         <Vibeathon />
+        <ClosingCta />
+      </>
+    );
+  }
+  if (study.slug === "infer-a-thon") {
+    return (
+      <>
+        <Inferathon />
         <ClosingCta />
       </>
     );
