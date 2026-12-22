@@ -9,6 +9,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { navLinks, site } from "@/data/site";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+import { SantaHat } from "@/components/layout/Snowfall";
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -80,7 +81,10 @@ export default function Navbar() {
         }`}
       >
         <Link href="/" aria-label="Geek Room home" className="flex items-center gap-2.5">
-          <GeekMark className="h-6 w-auto" />
+          <span className="relative">
+            <GeekMark className="h-6 w-auto" />
+            <SantaHat className="-top-2.5 -left-0.5 h-[18px] w-[22px]" />
+          </span>
           <span className="font-display text-[15px] font-bold tracking-tight whitespace-nowrap uppercase">Geek Room</span>
         </Link>
 
