@@ -1,9 +1,12 @@
 import SectionHead from "@/components/ui/SectionHead";
+import { JsonLd, faqLd } from "@/lib/jsonld";
 
 /** Question list used at the bottom of service pages. Native details/summary, so it works without JS. */
 export default function ServiceFaq({ index, faqs }: { index: string; faqs: { q: string; a: string }[] }) {
   return (
     <section className="shell grid gap-12 pb-24 md:pb-32 lg:grid-cols-[0.8fr_1.2fr]">
+      {/* The same questions as data, so search and AI answers can quote them. */}
+      <JsonLd data={faqLd(faqs)} />
       <SectionHead
         size="sm"
         index={index}

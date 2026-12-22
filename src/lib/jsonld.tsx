@@ -47,8 +47,15 @@ export function organizationLd() {
           "Vibe coding",
           "Artificial intelligence",
           "Hiring challenges",
+          "Corporate hackathons",
+          "Global online hackathons",
+          "Hackathon organizing",
+          "Developer events",
         ],
-        sameAs: [site.socials.linkedin, site.socials.instagram, site.socials.linktree, site.spaces],
+        sameAs: [site.socials.linkedin, site.socials.instagram, site.socials.x, site.socials.linktree, site.spaces],
+        // Name lookalikes AI answers have confused with us.
+        disambiguatingDescription:
+          "Geek Room (geekroom.co.in) is an independent developer community and hackathon organizer from Delhi, India. It is not GeeksforGeeks or GeeksHacking.",
         subOrganization: {
           "@type": "Organization",
           name: "Spaces by Geek Room",
@@ -107,5 +114,51 @@ export function eventLd(e: EventItem) {
       : { "@type": "Place", name: e.location ?? e.city, address: { "@type": "PostalAddress", addressLocality: e.city, addressCountry: "IN" } },
     organizer: { "@id": ORG_ID, "@type": "Organization", name: "Geek Room", url: SITE_URL },
     isAccessibleForFree: true,
+  };
+}
+
+/** A service Geek Room offers, for the organizer and global pages. */
+export function serviceLd(s: { name: string; description: string; path: string; areaServed: string[]; serviceType: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.name,
+    serviceType: s.serviceType,
+    description: s.description,
+    url: `${SITE_URL}${s.path}`,
+    areaServed: s.areaServed.map((name) => (name === "Worldwide" ? { "@type": "Place", name } : { "@type": "Country", name })),
+    provider: { "@id": ORG_ID, "@type": "Organization", name: "Geek Room", url: SITE_URL },
+  };
+}
+
+/** A guide or report written by Geek Room. */
+export function articleLd(a: { headline: string; description: string; path: string; datePublished: string; dateModified?: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.headline,
+    description: a.description,
+    url: `${SITE_URL}${a.path}`,
+    mainEntityOfPage: `${SITE_URL}${a.path}`,
+    datePublished: a.datePublished,
+    dateModified: a.dateModified ?? a.datePublished,
+    author: { "@id": ORG_ID, "@type": "Organization", name: "Geek Room", url: SITE_URL },
+    publisher: { "@id": ORG_ID, "@type": "Organization", name: "Geek Room", url: SITE_URL },
+  };
+}
+
+/** Figures Geek Room publishes about its own events, as a dataset others can cite. */
+export function datasetLd(d: { name: string; description: string; path: string; dateModified: string; variables: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: d.name,
+    description: d.description,
+    url: `${SITE_URL}${d.path}`,
+    dateModified: d.dateModified,
+    variableMeasured: d.variables,
+    isAccessibleForFree: true,
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    creator: { "@id": ORG_ID, "@type": "Organization", name: "Geek Room", url: SITE_URL },
   };
 }
