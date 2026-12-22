@@ -38,7 +38,7 @@ export const hero = {
   stats: [
     { value: 1262, prefix: "", suffix: "", label: "Registrations on Luma" },
     { value: 30, prefix: "", suffix: "+", label: "Countries taking part" },
-    { value: 6500, prefix: "$", suffix: "", label: "In credits for participants and finalists" },
+    { value: 12000, prefix: "$", suffix: "", label: "In Kiro and SIE credits for participants and finalists" },
     { value: 1500, prefix: "$", suffix: "", label: "Cash prize pool (₹1.5 lakh+), one winner per track" },
   ],
 };
@@ -48,7 +48,7 @@ export const produced = [
   { value: 1262, suffix: "", label: "Registrations", note: "On Luma, open to anyone, anywhere" },
   { value: 30, suffix: "+", label: "Countries", note: "Where people registered from" },
   { value: 12, suffix: "", label: "Finalist teams", note: "From India, the USA and the Philippines, each scored out of 90" },
-  { value: 2, suffix: "", label: "Tracks", note: "4 finalists built for Indian businesses, 8 for engineering teams" },
+  { value: 2, suffix: "", label: "Tracks", note: "One winner each: Tailorcut in Track 1, Landmark in Track 2" },
   { value: 10, suffix: "/12", label: "Keep a person in charge", note: "Finalists whose agent waits for a human before it acts" },
   { value: 9, suffix: "/12", label: "Use one SIE reranker", note: "Finalists that ranked results with Qwen3-Reranker-0.6B" },
 ];
@@ -101,8 +101,8 @@ export type TrackId = (typeof tracks)[number]["id"];
 // Credit amounts were supplied by the organisers. The prize pool is from the Luma page.
 export const support = [
   { value: 5000, label: `${CREDIT_PARTNER} credits`, who: "For participants", note: "Credits to build and run their projects during the week." },
-  { value: 1000, label: "Superlinked SIE credits", who: "For participants", note: "To call SIE's models while building." },
-  { value: 500, label: "Finalist SIE credits", who: "For the finalists", note: "An extra top-up from Superlinked for the teams that reached the final." },
+  { value: 1000, label: "Superlinked SIE credits", who: "For every team", note: "$20 of SIE credits per team, to call SIE's models while building." },
+  { value: 6000, label: "Finalist SIE credits", who: "For the 12 finalists", note: "$500 more per finalist team from Superlinked, for the final round." },
   { value: 1500, label: "Cash prizes", who: "For the winners", note: "₹1.5 lakh+, one winning team per track." },
 ];
 
@@ -134,7 +134,7 @@ export const conversions = [
 export type Finalist = { team: string; lead: string; name: string; country: string; track: TrackId; text: string; repo: string; winner?: boolean };
 export const finalists: Finalist[] = [
   { team: "Sunshine", lead: "Mihir Phalke", name: "Landmark", country: "India", track: "engineering", winner: true, text: "Uses a website the way disabled people do before it goes live, ranks what to fix first and writes only fixes it can prove.", repo: "https://github.com/mihirphalke1/Infer-a-Thon" },
-  { team: "ZeroDay", lead: "Himesh Jain", name: "Tailorcut", country: "India", track: "engineering", winner: true, text: "Finds code that pays a large model for simple jobs and moves each call to a small SIE model, with evidence.", repo: "https://github.com/himxsh/tailorcut" },
+  { team: "ZeroDay", lead: "Himesh Jain", name: "Tailorcut", country: "India", track: "business", winner: true, text: "Finds code that pays a large model for simple jobs and moves each call to a small SIE model, with evidence.", repo: "https://github.com/himxsh/tailorcut" },
   { team: "solo", lead: "Afnaan Ayub", name: "SpecProxy", country: "India", track: "engineering", text: "Guesses a coding agent's next read-only request and runs it early, so the answer is ready when the agent asks.", repo: "https://github.com/TheTempest76/specproxy" },
   { team: "Null Pointer", lead: "Sara Vivekanand Gorule", name: "LedgerFlow", country: "India", track: "business", text: "A WhatsApp assistant for small shops that reads bills and payments, checks GST and drafts payment reminders.", repo: "https://github.com/Saragorule13/ledgerflow-ai" },
   { team: "Sandy", lead: "Sanidhya Vats", name: "LinkIQ", country: "India", track: "engineering", text: "Lets staff ask plain-English questions across company databases, files and APIs, and shows the query behind each answer.", repo: "https://github.com/Sanidhya14321/LinkIQ" },
@@ -225,8 +225,9 @@ export const lessons = [
   },
 ];
 
-// The two winners, in the order the page tells their stories. The event named no first and second place.
+// The two winners, one per track, in the order the page tells their stories. Track per the organisers;
+// Landmark's README also says Track 2.
 export const podium = [
-  { id: "landmark", name: "Landmark", team: "Team Sunshine", track: "Agentic Engineering", country: "India" },
-  { id: "tailorcut", name: "Tailorcut", team: "Team ZeroDay", track: "Agentic Engineering", country: "India" },
+  { id: "landmark", name: "Landmark", team: "Team Sunshine", track: 2, trackName: "Agentic Engineering", country: "India" },
+  { id: "tailorcut", name: "Tailorcut", team: "Team ZeroDay", track: 1, trackName: "Agentic Businesses in India", country: "India" },
 ];

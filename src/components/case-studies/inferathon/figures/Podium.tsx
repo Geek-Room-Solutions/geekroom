@@ -42,7 +42,7 @@ export default function Podium({ surface = "ink-2" }: { surface?: "ink" | "ink-2
 
   const p = pick();
   const w = podium[p];
-  const caption = `Winner · ${w.name} · ${w.team}, ${w.country}`;
+  const caption = `Winner, Track ${w.track} · ${w.name} · ${w.team}`;
 
   // floor plate with a grid
   const fl = (x: number, y: number) => iso(x, y, 0, ...O);
@@ -55,7 +55,7 @@ export default function Podium({ surface = "ink-2" }: { surface?: "ink" | "ink-2
     <HairFigure
       box={box}
       surface={surface}
-      label="Two winners side by side: Landmark and Tailorcut"
+      label="Two winners side by side: Landmark, Track 2, and Tailorcut, Track 1"
       caption={caption}
       onKeyDown={arrowKeys(blocks.length, sel ?? -1, setSel)}
       onBlur={() => setSel(null)}
@@ -83,7 +83,7 @@ export default function Podium({ surface = "ink-2" }: { surface?: "ink" | "ink-2
               dy={10}
               style={{ fontWeight: 700 }}
             >
-              {String(i + 1).padStart(2, "0")}
+              T{podium[i].track}
             </text>
             {lit && (
               <g opacity={L}>

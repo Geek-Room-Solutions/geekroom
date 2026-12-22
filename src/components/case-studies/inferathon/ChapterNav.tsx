@@ -12,8 +12,8 @@ export const CHAPTERS = [
   { id: "weeks", label: "Sixteen days" },
   { id: "finalists", label: "12 finalists" },
   { id: "podium", label: "The winners" },
-  { id: "landmark", label: "Winner · Landmark" },
-  { id: "tailorcut", label: "Winner · Tailorcut" },
+  { id: "landmark", label: "Track 2 winner · Landmark" },
+  { id: "tailorcut", label: "Track 1 winner · Tailorcut" },
   { id: "lessons", label: "Across the finalists" },
 ];
 

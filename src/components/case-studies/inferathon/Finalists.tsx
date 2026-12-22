@@ -57,7 +57,7 @@ export default function Finalists() {
               <div className="min-w-0">
                 <p className="flex items-baseline gap-[0.618rem]">
                   <span className="truncate font-display text-[1.272rem]/[1.5] font-bold [font-stretch:88%]">{f.name}</span>
-                  {f.winner && <span className="shrink-0 rounded-full bg-orange px-[0.618rem] py-px font-mono text-[11px] tracking-[0.08em] text-[#0d0e0c] uppercase">Winner</span>}
+                  {f.winner && <span className="shrink-0 rounded-full bg-orange px-[0.618rem] py-px font-mono text-[11px] tracking-[0.08em] text-[#0d0e0c] uppercase">Winner, {short(f.track)}</span>}
                 </p>
                 <p className="mt-[0.382rem] text-[13px] text-subtle">Team {f.team} · {f.lead} · {f.country}</p>
               </div>

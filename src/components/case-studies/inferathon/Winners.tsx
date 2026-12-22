@@ -15,23 +15,23 @@ export function PodiumSection() {
   const scrollToTarget = useScrollTo();
   return (
     <Section id="podium">
-      <SectionHeading id="podium-title" title="The winners" index="06" intro="On 20 December the judges picked two winning teams, Sunshine and ZeroDay." />
+      <SectionHeading id="podium-title" title="The winners" index="06" intro="On 20 December the judges picked one winner per track: Team ZeroDay in Track 1 and Team Sunshine in Track 2." />
       <div className="grid items-start gap-[2.618rem] lg:grid-cols-[minmax(0,1.618fr)_minmax(0,1fr)] lg:gap-[4.236rem]">
         <Reveal className="card p-[1.618rem] sm:p-[2.618rem]">
           <Podium />
         </Reveal>
         <ol className="border-t border-line">
-          {podium.map((w, i) => (
+          {podium.map((w) => (
             <li key={w.id} className="border-b border-line">
               <a
                 href={`#${w.id}`}
                 onClick={(e) => { e.preventDefault(); scrollToTarget(`#${w.id}`); }}
                 className="group grid grid-cols-[4.236rem_minmax(0,1fr)_auto] items-center gap-[1rem] py-[1rem]"
               >
-                <span className="display text-[2.618rem]/[1] text-orange tnum">{String(i + 1).padStart(2, "0")}</span>
+                <span className="display text-[2.618rem]/[1] text-orange tnum">T{w.track}</span>
                 <span>
                   <span className="block font-display text-[1.618rem]/[1.236] font-bold [font-stretch:85%]">{w.name}</span>
-                  <span className="block text-[0.786rem]/[1.5] text-subtle">{w.team} · {w.country}</span>
+                  <span className="block text-[0.786rem]/[1.5] text-subtle">Winner, Track {w.track} · {w.team}</span>
                 </span>
                 <ArrowDown className="size-4 text-subtle transition-transform duration-300 group-hover:translate-y-1 group-hover:text-orange" aria-hidden />
               </a>
@@ -48,8 +48,8 @@ export function Landmark() {
     <Winner
       id="landmark"
       index="07"
-      place="Winner"
-      track={`Team ${landmark.team} · India`}
+      place="Winner, Track 2"
+      track={`Agentic Engineering · Team ${landmark.team} · India`}
       builder={landmark.builders}
       name="Landmark"
       tagline={landmark.tagline}
@@ -87,8 +87,8 @@ export function Tailorcut() {
     <Winner
       id="tailorcut"
       index="08"
-      place="Winner"
-      track={`Team ${tailorcut.team} · India`}
+      place="Winner, Track 1"
+      track={`Agentic Businesses in India · Team ${tailorcut.team} · India`}
       builder={tailorcut.builders}
       name="Tailorcut"
       tagline={tailorcut.tagline}
