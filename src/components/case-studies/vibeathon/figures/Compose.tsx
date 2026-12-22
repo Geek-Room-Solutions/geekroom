@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { HairFigure, IsoBox, approach, arrowKeys, clamp, fs, iso, smooth, tone, useFigure, useFrame } from "./kit";
+import { HairFigure, IsoBox, approach, arrowKeys, clamp, fs, iso, smooth, tone, useFigure, useFrame } from "@/components/case-studies/shared/figures/kit";
 
 const O: [number, number] = [240, 220];
 // Eleven small functions on the left (6 for one tool, 5 for the other), two tools on the right.

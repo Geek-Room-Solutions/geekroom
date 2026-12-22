@@ -1,7 +1,7 @@
 "use client";
 
 import Credits from "./figures/Credits";
-import { CountUp, GrowBar, Reveal, Section, SectionHeading } from "./ui";
+import { CountUp, GrowBar, Reveal, Section, SectionHeading } from "@/components/case-studies/shared/ui";
 import { support } from "@/data/inferathon";
 
 /** Chapter 3: what builders were given, as a ledger with bars on one scale, beside the credits figure. */

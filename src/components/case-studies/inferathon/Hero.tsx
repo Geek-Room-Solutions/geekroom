@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowLeft } from "lucide-react";
-import { CountUp } from "./ui";
+import { CountUp } from "@/components/case-studies/shared/ui";
 import Engine from "./figures/Engine";
 import { EVENT, hero, media, meta } from "@/data/inferathon";
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronUp } from "lucide-react";
-import { useScrollTo } from "./scroll";
+import { useScrollTo } from "@/components/case-studies/shared/scroll";
 
 export const CHAPTERS = [
   { id: "produced", label: "What came out of two weeks" },

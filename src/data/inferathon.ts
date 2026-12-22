@@ -1,5 +1,5 @@
 // Copy and figures for the Infer-a-thon case study.
-// Sources, claim by claim, are in research/inferathon.md. Event facts come from the Luma page and
+// Sources, claim by claim, are in the author's research notes (not in this repo). Event facts come from the Luma page and
 // geekroom.co.in/event/infer-a-thon; credits and the country count were supplied by the organisers; everything about the finalists and
 // winners comes from the finalist sheet and each team's public repository.
 

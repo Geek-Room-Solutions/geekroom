@@ -1,6 +1,6 @@
 "use client";
 
-import { CountUp, GrowBar, Section, SectionHeading } from "./ui";
+import { CountUp, GrowBar, Section, SectionHeading } from "@/components/case-studies/shared/ui";
 import { produced, results } from "@/data/vibeathon";
 
 function Marquee({ items, reverse = false }: { items: string[]; reverse?: boolean }) {

@@ -1,8 +1,8 @@
 "use client";
 
-import Figure from "./Figure";
-import TypeLine from "./TypeLine";
-import { Reveal, Section, SectionHeading } from "./ui";
+import Figure from "@/components/case-studies/shared/Figure";
+import TypeLine from "@/components/case-studies/shared/TypeLine";
+import { Reveal, Section, SectionHeading } from "@/components/case-studies/shared/ui";
 import { brief } from "@/data/vibeathon";
 
 

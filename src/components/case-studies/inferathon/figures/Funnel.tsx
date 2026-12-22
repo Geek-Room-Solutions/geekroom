@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { HairFigure, approach, arrowKeys, fs, tone, useFigure, useFrame } from "./kit";
+import { HairFigure, approach, arrowKeys, fs, tone, useFigure, useFrame } from "@/components/case-studies/shared/figures/kit";
 import { funnel } from "@/data/inferathon";
 
 const CX = 200;

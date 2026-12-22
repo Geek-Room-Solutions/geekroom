@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { barnaby } from "@/data/vibeathon";
-import { useReduced } from "./ui";
+import { useReduced } from "@/components/case-studies/shared/ui";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const STEP = 3.2; // seconds per tier while it plays on its own

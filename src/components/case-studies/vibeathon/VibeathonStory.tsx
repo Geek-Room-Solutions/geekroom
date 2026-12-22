@@ -12,7 +12,7 @@ import Finalists from "./Finalists";
 import { Barnaby, EmailChrono, PodiumSection, SynapseIQ } from "./Winners";
 import Lessons from "./Lessons";
 import ChapterNav from "./ChapterNav";
-import { IN_VIEW_MARGIN } from "./config";
+import { IN_VIEW_MARGIN } from "@/components/case-studies/shared/config";
 import "./vibeathon.css";
 
 /*
