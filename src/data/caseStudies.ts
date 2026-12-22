@@ -142,6 +142,37 @@ export const caseStudies: CaseStudy[] = [
       { value: "14", label: "Finalists presented live" },
     ],
   },
+  {
+    slug: "infer-a-thon",
+    client: "Superlinked",
+    logo: "/images/brand/geek-room-badge.png",
+    category: "Hackathon",
+    title: "Infer-a-thon: 1,262 registrations from 30+ countries, building agents on small models",
+    shortTitle: "Infer-a-thon: 1,262 registrations from 30+ countries",
+    summary:
+      "In December we ran a global agentic AI hackathon with Superlinked. 1,262 people from 30+ countries registered, builders got $12,000 in Kiro and SIE credits, and twelve finalists built agents on Superlinked's Inference Engine. Here is what we gave builders, what came out of it, and what the two track winners built.",
+    services: ["Hackathons", "Community", "Developer feedback"],
+    date: "Dec 2026",
+    image: "/images/case-studies/infer-a-thon-poster.webp",
+    preview: "/images/case-studies/infer-a-thon-poster-square.jpg",
+    links: [{ href: "https://luma.com/f7ef30j2", label: "Event page", external: true }],
+    challenge: [
+      "Superlinked wanted builders to put small open models on its Inference Engine (SIE) to work inside real agents, for Indian business workflows and for engineering work, in seven days.",
+    ],
+    approach: [
+      {
+        title: "A two-week global online hackathon",
+        text: "Two tracks, teams of one to four from anywhere, $12,000 in Kiro and SIE credits for participants and finalists, and a ₹1.5 lakh+ prize pool with one winner per track.",
+        link: { href: "/event/infer-a-thon", label: "See the event" },
+      },
+    ],
+    results: [
+      { value: "1,262", label: "Registrations on Luma" },
+      { value: "30+", label: "Countries taking part" },
+      { value: "$12,000", label: "In Kiro and SIE credits" },
+      { value: "12", label: "Finalist teams" },
+    ],
+  },
 ];
 
 export const getCaseStudy = (slug: string) => caseStudies.find((c) => c.slug === slug);
