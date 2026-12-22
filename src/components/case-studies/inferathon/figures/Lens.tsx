@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { HairFigure, approach, arrowKeys, fs, tone, useFigure, useFrame } from "./kit";
+import { HairFigure, approach, arrowKeys, fs, tone, useFigure, useFrame } from "@/components/case-studies/shared/figures/kit";
 
 type El = { x: number; y: number; w: number; h: number; name: string; issue?: string; blocks?: string; kind?: "img" | "input" | "button" | "link" | "icon" };
 // A made-up shop page, in tab order. Three elements carry the kind of problem Landmark looks for.

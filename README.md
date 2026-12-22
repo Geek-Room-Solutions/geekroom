@@ -50,7 +50,8 @@ src/
     partners/wayzyy/       Wayzyy partner page
   components/
     about/                 About page sections
-    case-studies/          Bespoke case study layouts and their shared kit
+    case-studies/          Bespoke case study layouts
+      shared/              Pieces the story layouts share: headings, figures, winner chapter
     contact/               Contact form components
     events/                Event listing and ticket components
     home/                  Homepage sections
@@ -94,7 +95,7 @@ To add a case study:
 1. Add its posters and images to `public/images/case-studies/`, each named after the study, such as `vibe-a-thon-poster.webp`.
 2. Add its entry to `src/data/caseStudies.ts`. The case studies list, sitemap and link-preview images pick it up from there.
 3. Studies without a bespoke layout use the default page in `src/app/case-studies/[slug]/page.tsx`.
-4. For a bespoke layout, add a component under `src/components/case-studies/`: a single file such as `QuarterInReview.tsx` for a small layout, or a lowercase folder named after the study, such as `vibeathon/`, entered through its `index.tsx`, for a larger one. Keep long copy in `src/data/<study>.ts`, then add a branch for the slug in the case study page.
+4. For a bespoke layout, add a component under `src/components/case-studies/`: a single file such as `QuarterInReview.tsx` for a small layout, or a lowercase folder named after the study, such as `vibeathon/`, entered through its `index.tsx`, for a larger one. Reuse the pieces in `shared/` instead of copying them; keep only what is specific to the study in its own folder. Keep long copy in `src/data/<study>.ts`, then add a branch for the slug in the case study page.
 
 Event pages and the sitemap use the shared event catalogue. Content is maintained in source files; this repository currently has no database configuration or `db:seed` command.
 

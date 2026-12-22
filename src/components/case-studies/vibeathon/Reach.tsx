@@ -1,7 +1,7 @@
 "use client";
 
 import Clocks from "./figures/Clocks";
-import { Reveal, Section, SectionHeading } from "./ui";
+import { Reveal, Section, SectionHeading } from "@/components/case-studies/shared/ui";
 import { places, reach } from "@/data/vibeathon";
 
 /**

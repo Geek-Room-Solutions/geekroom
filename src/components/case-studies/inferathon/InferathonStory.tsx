@@ -11,7 +11,7 @@ import Finalists from "./Finalists";
 import { Landmark, PodiumSection, Tailorcut } from "./Winners";
 import Lessons from "./Lessons";
 import ChapterNav from "./ChapterNav";
-import { IN_VIEW_MARGIN } from "./config";
+import { IN_VIEW_MARGIN } from "@/components/case-studies/shared/config";
 import "./inferathon.css";
 
 /*

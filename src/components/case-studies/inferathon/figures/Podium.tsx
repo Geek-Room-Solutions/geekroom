@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { HairFigure, IsoBox, approach, arrowKeys, iso, pts, tone, useFigure, useFrame } from "./kit";
+import { HairFigure, IsoBox, approach, arrowKeys, iso, pts, tone, useFigure, useFrame } from "@/components/case-studies/shared/figures/kit";
 import { podium } from "@/data/inferathon";
 
 const O: [number, number] = [250, 220];

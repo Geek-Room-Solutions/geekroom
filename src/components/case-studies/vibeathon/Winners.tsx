@@ -1,14 +1,14 @@
 "use client";
 
 import { ArrowDown } from "lucide-react";
-import Figure from "./Figure";
-import Compare from "./Compare";
+import Figure from "@/components/case-studies/shared/Figure";
+import Compare from "@/components/case-studies/shared/Compare";
 import Tiers from "./Tiers";
-import Winner from "./Winner";
+import Winner from "@/components/case-studies/shared/Winner";
 import Compose from "./figures/Compose";
 import Podium from "./figures/Podium";
-import { Reveal, Section, SectionHeading } from "./ui";
-import { useScrollTo } from "./scroll";
+import { Reveal, Section, SectionHeading } from "@/components/case-studies/shared/ui";
+import { useScrollTo } from "@/components/case-studies/shared/scroll";
 import { barnaby, emailchrono, media, podium, synapseiq } from "@/data/vibeathon";
 
 const anchor = { 1: "barnaby", 2: "emailchrono", 3: "synapseiq" } as const;

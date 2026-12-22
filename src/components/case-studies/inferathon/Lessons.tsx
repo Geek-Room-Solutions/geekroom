@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, Section, SectionHeading } from "./ui";
+import { Reveal, Section, SectionHeading } from "@/components/case-studies/shared/ui";
 import { lessons } from "@/data/inferathon";
 
 /** Chapter 9: what the finalists had in common, read across their repositories. */

@@ -1,7 +1,7 @@
 "use client";
 
 import Funnel from "./figures/Funnel";
-import { Reveal, Section, SectionHeading } from "./ui";
+import { Reveal, Section, SectionHeading } from "@/components/case-studies/shared/ui";
 import { conversions } from "@/data/vibeathon";
 
 /**

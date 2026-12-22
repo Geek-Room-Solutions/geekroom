@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { Section, SectionHeading } from "./ui";
+import { Section, SectionHeading } from "@/components/case-studies/shared/ui";
 import { finalists, tracks, type TrackId } from "@/data/vibeathon";
 
 const ease = [0.22, 1, 0.36, 1] as const;

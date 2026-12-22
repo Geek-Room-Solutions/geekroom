@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { HairFigure, approach, arrowKeys, clamp, fs, smooth, tone, useFigure, useFrame, W } from "./kit";
+import { HairFigure, approach, arrowKeys, clamp, fs, smooth, tone, useFigure, useFrame, W } from "@/components/case-studies/shared/figures/kit";
 import { places } from "@/data/vibeathon";
 
 const START = 18 * 60; // 6:00 PM IST, in minutes

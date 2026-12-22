@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { HairFigure, IsoBox, arrowKeys, clamp, fs, smooth, tone, useFigure, useFrame } from "./kit";
+import { HairFigure, IsoBox, arrowKeys, clamp, fs, smooth, tone, useFigure, useFrame } from "@/components/case-studies/shared/figures/kit";
 import { tailorcut } from "@/data/inferathon";
 
 // Illustrative levels for the meter. The thresholds are Tailorcut's own; the third case falls short on purpose,

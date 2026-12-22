@@ -1,7 +1,7 @@
 "use client";
 
 import Rubric from "./figures/Rubric";
-import { GrowBar, Reveal, Section, SectionHeading } from "./ui";
+import { GrowBar, Reveal, Section, SectionHeading } from "@/components/case-studies/shared/ui";
 import { rounds, rubric } from "@/data/vibeathon";
 
 

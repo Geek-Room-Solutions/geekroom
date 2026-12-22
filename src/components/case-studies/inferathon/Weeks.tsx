@@ -2,9 +2,9 @@
 
 import { motion } from "motion/react";
 import Funnel from "./figures/Funnel";
-import { Reveal, Section, SectionHeading, useReduced } from "./ui";
+import { Reveal, Section, SectionHeading, useReduced } from "@/components/case-studies/shared/ui";
 import { conversions, timeline } from "@/data/inferathon";
-import { IN_VIEW_MARGIN } from "./config";
+import { IN_VIEW_MARGIN } from "@/components/case-studies/shared/config";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 

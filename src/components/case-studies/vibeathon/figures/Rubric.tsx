@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { HairFigure, approach, arrowKeys, fs, pts, tone, useFigure, useFrame, W, H } from "./kit";
+import { HairFigure, approach, arrowKeys, fs, pts, tone, useFigure, useFrame, W, H } from "@/components/case-studies/shared/figures/kit";
 import { rubric } from "@/data/vibeathon";
 
 const CX = W / 2;

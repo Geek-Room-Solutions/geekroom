@@ -1,13 +1,13 @@
 "use client";
 
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import Compare from "./Compare";
-import Winner from "./Winner";
+import Compare from "@/components/case-studies/shared/Compare";
+import Winner from "@/components/case-studies/shared/Winner";
 import Lens from "./figures/Lens";
 import Podium from "./figures/Podium";
 import Swap from "./figures/Swap";
-import { GrowBar, Reveal, Section, SectionHeading } from "./ui";
-import { useScrollTo } from "./scroll";
+import { GrowBar, Reveal, Section, SectionHeading } from "@/components/case-studies/shared/ui";
+import { useScrollTo } from "@/components/case-studies/shared/scroll";
 import { landmark, media, podium, tailorcut } from "@/data/inferathon";
 
 /** Chapter 6: the two winners side by side, each row jumping to its chapter. */
