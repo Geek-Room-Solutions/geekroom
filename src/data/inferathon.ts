@@ -6,7 +6,7 @@
 export const EVENT = "Infer-a-thon";
 
 /** The partner whose credits make up the $5,000 line. Supplied by the organisers; change it here if it is renamed. */
-export const HERO_CREDITS = "Hero";
+export const CREDIT_PARTNER = "Kiro";
 
 export const meta = {
   breadcrumb: ["Case study", "Geek Room × Superlinked", "Dec 2026"],
@@ -100,7 +100,7 @@ export type TrackId = (typeof tracks)[number]["id"];
 // ---------------------------------------------------------------- 03 What builders got
 // Credit amounts were supplied by the organisers. The prize pool is from the Luma page.
 export const support = [
-  { value: 5000, label: `${HERO_CREDITS} credits`, who: "For participants", note: "Credits to build and run their projects during the week." },
+  { value: 5000, label: `${CREDIT_PARTNER} credits`, who: "For participants", note: "Credits to build and run their projects during the week." },
   { value: 1000, label: "Superlinked SIE credits", who: "For participants", note: "To call SIE's models while building." },
   { value: 500, label: "Finalist SIE credits", who: "For the finalists", note: "An extra top-up from Superlinked for the teams that reached the final." },
   { value: 1500, label: "Cash prizes", who: "For the winners", note: "₹1.5 lakh+, one winning team per track." },
