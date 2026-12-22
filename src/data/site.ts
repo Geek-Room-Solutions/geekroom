@@ -10,6 +10,8 @@ export const site = {
     linktree: "https://linktr.ee/geekroom",
     linkedin: "https://www.linkedin.com/company/geekr00m/",
     instagram: "https://www.instagram.com/geekroom__/",
+    x: "https://x.com/geek__room_",
+    discord: "https://discord.gg/tykhyavTzb",
   },
 };
 
@@ -36,6 +38,10 @@ export const footerColumns: { title: string; links: FooterLink[] }[] = [
       { label: "Partners", href: "/partners" },
       { label: "Case studies", href: "/case-studies" },
       { label: "Brochure", href: "/brochure" },
+      { label: "Hackathon organizer", href: "/hackathon-organizer" },
+      { label: "Global hackathons", href: "/global-hackathons" },
+      { label: "Hackathons in numbers", href: "/hackathons-in-numbers" },
+      { label: "Choosing a partner", href: "/guides/choosing-a-hackathon-partner" },
       { label: "Contact", href: "/contact-us" },
     ],
   },
