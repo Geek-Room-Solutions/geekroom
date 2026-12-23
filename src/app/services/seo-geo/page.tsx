@@ -3,6 +3,7 @@ import Image from "next/image";
 import ServiceDetail from "@/components/services/ServiceDetail";
 import { getService } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
+import { asset } from "@/lib/asset";
 
 const service = getService("seo-geo");
 
@@ -20,8 +21,8 @@ export default function Page() {
       showcase={
         <div className="space-y-4">
           {[
-            { src: "/images/services/seo-infer-a-thon.webp", w: 1230, h: 600, q: "infer a thon", note: "Google AI Overview names Geek Room and links our page" },
-            { src: "/images/services/seo-global-ai-hackathon.webp", w: 1230, h: 720, q: "global ai hackathon", note: "Geek Room's event in the top result and the AI Overview" },
+            { src: asset("/images/services/seo-infer-a-thon.webp"), w: 1230, h: 600, q: "infer a thon", note: "Google AI Overview names Geek Room and links our page" },
+            { src: asset("/images/services/seo-global-ai-hackathon.webp"), w: 1230, h: 720, q: "global ai hackathon", note: "Geek Room's event in the top result and the AI Overview" },
           ].map((s) => (
             <figure key={s.q} className="overflow-hidden rounded-[1.5rem] border border-line bg-ink-2 p-3">
               <Image src={s.src} alt={`Google results for "${s.q}"`} width={s.w} height={s.h} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full rounded-[1rem]" />

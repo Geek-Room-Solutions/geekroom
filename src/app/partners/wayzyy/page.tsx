@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, BadgeCheck, Calendar, IndianRupee, KeyRound, Receipt, Smartphone } from "lucide-react";
 import SectionHead from "@/components/ui/SectionHead";
 import { pageMetadata } from "@/lib/metadata";
+import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = pageMetadata({
   title: "Wayzyy: community partner",
@@ -32,7 +33,7 @@ export default function WayzyyPage() {
           <ArrowLeft className="size-3.5" /> Back home
         </Link>
         <div className="flex items-center gap-4">
-          <Image src="/images/partners/wayzyy.svg" alt="Wayzyy logo" width={72} height={72} priority className="size-16 md:size-[4.5rem]" />
+          <Image src={asset("/images/partners/wayzyy.svg")} alt="Wayzyy logo" width={72} height={72} priority className="size-16 md:size-[4.5rem]" />
           <p className="label">Community partner</p>
         </div>
         <h1 className="display mt-8 text-[clamp(3rem,9vw,7.5rem)]">

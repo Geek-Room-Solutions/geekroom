@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 /** Event categories, in the order they appear in filters and the footer. */
 export const eventKinds = ["Hackathon", "Global Hackathon", "Vibe-a-thon", "Meetup", "Hiring"] as const;
 export type EventKind = (typeof eventKinds)[number];
@@ -54,14 +55,14 @@ export const events: EventItem[] = [
     code: "WEB",
     title: "Infer-a-thon with Superlinked",
     partners: [
-      { name: "Superlinked", url: "https://superlinked.com", logo: "/images/partners/superlinked.svg", height: "h-9" },
-      { name: "Lungoor Notes", url: "https://lungoor.ai", logo: "/images/partners/lungoor.png", wordmark: true },
+      { name: "Superlinked", url: "https://superlinked.com", logo: asset("/images/partners/superlinked.svg"), height: "h-9" },
+      { name: "Lungoor Notes", url: "https://lungoor.ai", logo: asset("/images/partners/lungoor.png"), wordmark: true },
     ],
     date: "Registration closes 5 Dec 2026",
     chipLabel: "Registration closes",
     communityPartners: true,
     location: "Online, worldwide",
-    image: "/images/events/infer-a-thon.webp",
+    image: asset("/images/events/infer-a-thon.webp"),
     register: { label: "Register now", url: "https://luma.com/f7ef30j2" },
     tagline: "Build agents. Solve real-world problems.",
     highlights: [
@@ -88,7 +89,7 @@ export const events: EventItem[] = [
     title: "Vibe-a-thon with 2nd Brain Labs",
     date: "4 – 21 Nov 2026, judging 30 Nov",
     location: "Online",
-    image: "/images/events/vibe-a-thon-2nd-brain-labs.webp",
+    image: asset("/images/events/vibe-a-thon-2nd-brain-labs.webp"),
     register: { label: "Event page", url: "https://luma.com/k1fova8c" },
     deadline: { iso: "2026-11-30", label: "Final judging in" },
     tagline: "Build real-world AI products, from anywhere.",
@@ -116,7 +117,7 @@ export const events: EventItem[] = [
     title: "Global AI Hackathon",
     date: "9 Oct – 29 Nov 2026",
     location: "Online, worldwide",
-    image: "/images/events/global-ai-hackathon.webp",
+    image: asset("/images/events/global-ai-hackathon.webp"),
     register: { label: "Register now", url: "https://hackculture.io/hackathons/ai-global-hackathon" },
     tagline: "Build Globally. Ship Boldly.",
     highlights: [
@@ -145,7 +146,7 @@ export const events: EventItem[] = [
     date: "Registration closes 15 Jan 2027",
     chipLabel: "Registration closes",
     location: "Battery Smart Office, Sector 62, Gurugram",
-    image: "/images/events/hacksmart-2.webp",
+    image: asset("/images/events/hacksmart-2.webp"),
     register: { label: "Register on Unstop", url: "https://unstop.com/hackathons/hacksmart-20-geek-room-1799091" },
     tagline: "Code India Forward",
     highlights: [
@@ -172,7 +173,7 @@ export const events: EventItem[] = [
     title: "TrackShift 2026",
     date: "12–13 September 2026",
     location: "Plaksha University, Mohali",
-    image: "/images/events/trackshift.webp",
+    image: asset("/images/events/trackshift.webp"),
     register: { label: "Event page", url: "https://hackculture.io/hackathons/trackshift-2026" },
     tagline: "Where ideas pit stop & innovation refuels",
     highlights: [
@@ -196,7 +197,7 @@ export const events: EventItem[] = [
     title: "Geek Room Meetup #3",
     date: "10 May 2026",
     location: "Nagarro Corporate Office, Sector 18, Gurugram",
-    image: "/images/events/meetup-3.jpg",
+    image: asset("/images/events/meetup-3.jpg"),
     register: { label: "Event page", url: "https://luma.com/uza47084" },
     description: [
       "The third edition of the Geek Room Meetup took over the Nagarro office in Gurugram on 10 May.",
@@ -212,7 +213,7 @@ export const events: EventItem[] = [
     title: "Vibe-a-thon 2.0",
     date: "29 June 2025",
     location: "Online, worldwide",
-    image: "/images/events/vibe-a-thon-2.jpg",
+    image: asset("/images/events/vibe-a-thon-2.jpg"),
     register: { label: "Event page", url: "https://luma.com/vn8yatnt" },
     tagline: "Code the vibe. Build the future. Again.",
     highlights: [
@@ -235,7 +236,7 @@ export const events: EventItem[] = [
     title: "Geek Room Meetup #1",
     date: "28 June 2025",
     location: "OpsTree Solutions, Sector 126, Noida",
-    image: "/images/events/meetup-1.jpg",
+    image: asset("/images/events/meetup-1.jpg"),
     register: { label: "Event page", url: "https://luma.com/m20tn1s7" },
     description: [
       "The first edition of the Geek Room Meetup, held at the OpsTree Solutions office in Noida.",
@@ -251,7 +252,7 @@ export const events: EventItem[] = [
     title: "Vibe-a-thon 1.0",
     date: "25 May 2025",
     location: "Online, worldwide",
-    image: "/images/events/vibe-a-thon-1.jpg",
+    image: asset("/images/events/vibe-a-thon-1.jpg"),
     register: { label: "Event page", url: "https://luma.com/o135s404" },
     tagline: "Code the vibe. Build the future.",
     highlights: [
@@ -275,7 +276,7 @@ export const events: EventItem[] = [
     title: "Pears Global Hackathon",
     date: "2–9 March 2025",
     location: "Online, worldwide",
-    image: "/images/events/pears-global-hackathon.jpg",
+    image: asset("/images/events/pears-global-hackathon.jpg"),
     register: { label: "Event page", url: "https://luma.com/9mqll98a" },
     tagline: "Peer-to-peer, built worldwide",
     highlights: [
@@ -299,7 +300,7 @@ export const events: EventItem[] = [
     title: "Code Cubicle 6.0",
     date: "11 October 2026",
     location: "Paytm Office, Noida",
-    image: "/images/events/code-cubicle-6.webp",
+    image: asset("/images/events/code-cubicle-6.webp"),
     register: { label: "Event page", url: "https://hackculture.io/hackathons/code-cubicle-6-0" },
     tagline: "Where builders ship from the office cubicle",
     highlights: [
@@ -324,7 +325,7 @@ export const events: EventItem[] = [
     title: "AI Race Month GrandPrix",
     date: "22 August 2026",
     location: "Paytm Office, Sector 98, Noida",
-    image: "/images/events/grand-prix.jpg",
+    image: asset("/images/events/grand-prix.jpg"),
     tagline: "One race. Two hackathons.",
     highlights: [
       "1,500+ participants",
@@ -349,7 +350,7 @@ export const events: EventItem[] = [
     title: "HackSmart 2026",
     date: "31 Jan – 1 Feb 2026",
     location: "Battery Smart HQ, Sector 62, Gurugram",
-    image: "/images/events/hacksmart.png",
+    image: asset("/images/events/hacksmart.png"),
     tagline: "Code India Forward",
     highlights: [
       "1,000+ registrations",
@@ -373,7 +374,7 @@ export const events: EventItem[] = [
     title: "HackBLR (MLH HackDays)",
     date: "26 April 2026",
     location: "Zintlr Private Limited, Bengaluru",
-    image: "/images/events/hackblr.png",
+    image: asset("/images/events/hackblr.png"),
     register: { label: "Register Here", url: "https://luma.com/ia0ik7c6" },
     highlights: [
       "551 teams registered",
@@ -398,7 +399,7 @@ export const events: EventItem[] = [
     title: "Hack Geek Room",
     date: "7th March 2026",
     location: "OPSTree Global",
-    image: "/images/events/hack-geek-room.jpeg",
+    image: asset("/images/events/hack-geek-room.jpeg"),
     register: { label: "Registration Link", url: "https://luma.com/ges4hpol" },
     description: [
       "Hack Geek Room is a high-impact hackathon for builders and innovators who want to push what AI, AI agents and intelligent systems can do.",
@@ -415,7 +416,7 @@ export const events: EventItem[] = [
     title: "Code Cubicle 5.0",
     date: "14 September 2025",
     location: "Microsoft Office (Bengaluru)",
-    image: "/images/events/code-cubicle-5.jpg",
+    image: asset("/images/events/code-cubicle-5.jpg"),
     register: {
       label: "Register Here",
       url: "https://unstop.com/hackathons/code-cubicle-5-geek-room-1537583",
@@ -440,7 +441,7 @@ export const events: EventItem[] = [
     title: "Geek Room Meetup #2",
     date: "8 November 2025",
     location: "Microsoft Office (Gurugram)",
-    image: "/images/events/meetup-2.jpg",
+    image: asset("/images/events/meetup-2.jpg"),
     register: { label: "Register Here", url: "https://luma.com/ojciiuyi" },
     description: [
       "The second edition of the Geek Room Meetup is happening on 8th November at the Microsoft office in Gurugram.",
@@ -456,7 +457,7 @@ export const events: EventItem[] = [
     title: "Code Cubicle 4.0",
     date: "5th July 2025",
     location: "Microsoft Office (Hyderabad)",
-    image: "/images/events/code-cubicle-4.jpg",
+    image: asset("/images/events/code-cubicle-4.jpg"),
     register: {
       label: "Register Now",
       url: "https://unstop.com/p/code-cubicle-40-geek-room-1478969",
@@ -480,7 +481,7 @@ export const events: EventItem[] = [
     title: "Code Cubicle 3.0",
     date: "21 September 2024",
     location: "Mastercard Office, Gurugram",
-    image: "/images/events/code-cubicle-3.jpg",
+    image: asset("/images/events/code-cubicle-3.jpg"),
     register: { label: "Register Here", url: "https://code-cubicle-3.devfolio.co/" },
     highlights: [
       "1,000+ participants",
@@ -504,7 +505,7 @@ export const events: EventItem[] = [
     title: "Code Kshetra 2.0",
     date: "February 2025",
     location: "JIMS Sector-5, Rohini, Delhi",
-    image: "/images/events/code-kshetra-2.jpg",
+    image: asset("/images/events/code-kshetra-2.jpg"),
     tagline: "Meet the largest hack in North India",
     highlights: [
       "14,500+ applications, under 5% accepted",
@@ -530,7 +531,7 @@ export const events: EventItem[] = [
     title: "Code Seva",
     date: "January 2025",
     location: "Microsoft Office, Gurugram",
-    image: "/images/home/network.jpg",
+    image: asset("/images/home/network.jpg"),
     tagline: "Technology for social good",
     highlights: ["100+ teams competing", "Top 15 teams in the finale", "Final presentations at Microsoft Gurugram"],
     description: [
@@ -548,7 +549,7 @@ export const events: EventItem[] = [
     title: "Hire-A-Thon × InvoLead",
     date: "November 2024",
     location: "91springboard, Gurugram",
-    image: "/images/events/hire-a-thon.jpg",
+    image: asset("/images/events/hire-a-thon.jpg"),
     tagline: "Show your skills, skip the interview loop",
     highlights: [
       "A skills-first hiring hackathon",
@@ -571,7 +572,7 @@ export const events: EventItem[] = [
     title: "Code Cubicle 2.0",
     date: "3 August 2024",
     location: "Microsoft Office, DLF Cyber City, Gurugram",
-    image: "/images/events/code-cubicle-2.jpeg",
+    image: asset("/images/events/code-cubicle-2.jpeg"),
     highlights: [
       "2,000+ participants",
       "300 teams in the online judging round",
@@ -593,7 +594,7 @@ export const events: EventItem[] = [
     title: "Code Cubicle 1.0",
     date: "19 May 2024",
     location: "Eccosphere Coworking, Sector 67, Noida",
-    image: "/images/events/code-cubicle-1.jpg",
+    image: asset("/images/events/code-cubicle-1.jpg"),
     tagline: "Unlocking collaboration and innovation, one cubicle at a time",
     highlights: ["3K+ participants", "12+ college teams", "Our first solo hackathon"],
     description: [
@@ -610,7 +611,7 @@ export const events: EventItem[] = [
     title: "Code Kshetra 1.0",
     date: "5–6 February 2024",
     location: "JIMS Sector-5, Rohini, Delhi",
-    image: "/images/events/code-kshetra-1.jpg",
+    image: asset("/images/events/code-kshetra-1.jpg"),
     tagline: "Where geeks battle with code and innovation",
     highlights: ["36 hours, offline", "Started the Geek Room JIMS chapter", "Backed by Polygon, Replit, Rise In and echo3D"],
     description: [

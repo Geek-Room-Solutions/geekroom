@@ -11,6 +11,7 @@ import { getService, serviceList } from "@/data/services";
 import { site } from "@/data/site";
 import { stat } from "@/data/stats";
 import { pageMetadata } from "@/lib/metadata";
+import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = pageMetadata({
   title: "Partnership Proposal 2027–28",
@@ -18,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/brochure",
 });
 
-const PDF = "/geek-room-partnership-proposal.pdf";
+const PDF = asset("/geek-room-partnership-proposal.pdf");
 
 const formats = ["Global hackathons", "Vibe-a-thons", "In-person finales", "Hiring challenges", "Meetups", "Speaker sessions"];
 const flagships = [
@@ -382,7 +383,7 @@ export default function BrochurePage() {
       {/* 07 Let's talk */}
       <section className="shell pb-24 md:pb-32">
         <div className="relative grid gap-10 overflow-hidden rounded-[2rem] bg-orange p-8 text-ink md:p-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-          <Image src="/images/brochure/team-at-event.webp" alt="" fill sizes="100vw" className="object-cover opacity-10 mix-blend-multiply" />
+          <Image src={asset("/images/brochure/team-at-event.webp")} alt="" fill sizes="100vw" className="object-cover opacity-10 mix-blend-multiply" />
           <div className="relative">
             <p className="font-mono text-xs tracking-[0.08em] uppercase">07 · Let&apos;s talk</p>
             <h2 className="display mt-5 text-[clamp(2.6rem,6.5vw,5.5rem)]">

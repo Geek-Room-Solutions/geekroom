@@ -4,6 +4,7 @@ import SectionHead from "@/components/ui/SectionHead";
 import ServiceDetail from "@/components/services/ServiceDetail";
 import { getService } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
+import { asset } from "@/lib/asset";
 
 const service = getService("podcasts");
 
@@ -20,7 +21,7 @@ export default function Page() {
       title={<>Podcasts & <em>discussions</em></>}
       showcase={
         <div>
-          <VideoCard src="/images/services/podcast-bifrost.webp" title="Build with Bifrost: One Gateway. Every Model." meta="YouTube · 1:07:01" duration="1:07:01" />
+          <VideoCard src={asset("/images/services/podcast-bifrost.webp")} title="Build with Bifrost: One Gateway. Every Model." meta="YouTube · 1:07:01" duration="1:07:01" />
           <p className="mt-3 px-1 text-sm text-subtle">Hosted by Akshay Sharma with Bifrost&apos;s founding and GTM engineers.</p>
         </div>
       }

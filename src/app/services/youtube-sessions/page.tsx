@@ -3,6 +3,7 @@ import VideoCard from "@/components/services/VideoCard";
 import ServiceDetail from "@/components/services/ServiceDetail";
 import { getService } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
+import { asset } from "@/lib/asset";
 
 const service = getService("youtube-sessions");
 
@@ -19,7 +20,7 @@ export default function Page() {
       title={<>Sessions on <em>YouTube</em> & more</>}
       showcase={
         <div>
-          <VideoCard src="/images/services/youtube-seo-pipeline.webp" title="Open-Source SEO Content Pipeline with Graftcode and MCP" meta="YouTube · 9:52" duration="9:52" />
+          <VideoCard src={asset("/images/services/youtube-seo-pipeline.webp")} title="Open-Source SEO Content Pipeline with Graftcode and MCP" meta="YouTube · 9:52" duration="9:52" />
           <p className="mt-3 px-1 text-sm text-subtle">From our channel: a full partner workflow, built live on screen.</p>
         </div>
       }

@@ -11,6 +11,7 @@ import ServiceIcon from "@/components/services/ServiceIcon";
 import { countries, home } from "@/data/reach";
 import type { Service } from "@/data/services";
 import { CountUp, EASE, flag, Logo, Section, useSeen } from "@/components/case-studies/kit";
+import { asset } from "@/lib/asset";
 
 /*
  * Quarter in review (Oct – Dec 2026): seven initiatives for 14 partner companies.
@@ -53,7 +54,7 @@ const initiatives: Initiative[] = [
     ],
     when: "9 Oct – 29 Nov",
     ran: ["Global hackathon", "Partner podcast", "Community promotion"],
-    image: "/images/events/global-ai-hackathon.webp",
+    image: asset("/images/events/global-ai-hackathon.webp"),
     span: "md:col-span-2 lg:col-span-2",
     href: "/event/global-ai-hackathon",
   },
@@ -69,7 +70,7 @@ const initiatives: Initiative[] = [
     ],
     when: "5 – 20 Dec",
     ran: ["Two partner tracks", "Mentoring round", "Live finals"],
-    image: "/images/events/infer-a-thon.webp",
+    image: asset("/images/events/infer-a-thon.webp"),
     square: true,
     span: "lg:col-span-2",
     href: "/event/infer-a-thon",
@@ -86,7 +87,7 @@ const initiatives: Initiative[] = [
     ],
     when: "4 – 30 Nov",
     ran: ["7-day online build", "Working professionals", "Final judging"],
-    image: "/images/events/vibe-a-thon-2nd-brain-labs.webp",
+    image: asset("/images/events/vibe-a-thon-2nd-brain-labs.webp"),
     square: true,
     span: "lg:col-span-2",
     href: "/event/vibeathon-2nd-brain-labs",
@@ -103,7 +104,7 @@ const initiatives: Initiative[] = [
     ],
     when: "Registrations to 15 Dec",
     ran: ["Offline hackathon", "Hiring track", "Pre-placement interviews"],
-    image: "/images/case-studies/quarter-hacksmart-prizes.webp",
+    image: asset("/images/case-studies/quarter-hacksmart-prizes.webp"),
     span: "lg:col-span-3",
     href: "/event/hacksmart-2",
   },
@@ -119,7 +120,7 @@ const initiatives: Initiative[] = [
     ],
     when: "3 – 11 Oct",
     ran: ["Online round", "Offline finale, Noida", "Partner tracks"],
-    image: "/images/events/code-cubicle-6.webp",
+    image: asset("/images/events/code-cubicle-6.webp"),
     span: "lg:col-span-3",
     href: "/event/cc6.0",
   },
@@ -225,10 +226,10 @@ function Hero() {
 
       <div className="mt-4 grid gap-3 md:grid-cols-[1.6fr_1fr]">
         <Reveal className="relative aspect-[16/9] overflow-hidden rounded-[1.5rem] bg-ink-3">
-          <Image src="/images/case-studies/quarter-hacksmart-floor.webp" alt="Builders at work during HackSmart" fill priority sizes="(min-width: 768px) 62vw, 100vw" className="object-cover" />
+          <Image src={asset("/images/case-studies/quarter-hacksmart-floor.webp")} alt="Builders at work during HackSmart" fill priority sizes="(min-width: 768px) 62vw, 100vw" className="object-cover" />
         </Reveal>
         <Reveal delay={0.1} className="relative aspect-[16/9] overflow-hidden rounded-[1.5rem] bg-ink-3 md:aspect-auto">
-          <Image src="/images/case-studies/quarter-workshop.webp" alt="A workshop session with builders" fill sizes="(min-width: 768px) 38vw, 100vw" className="object-cover object-[50%_72%]" />
+          <Image src={asset("/images/case-studies/quarter-workshop.webp")} alt="A workshop session with builders" fill sizes="(min-width: 768px) 38vw, 100vw" className="object-cover object-[50%_72%]" />
         </Reveal>
       </div>
     </section>
@@ -837,7 +838,7 @@ function HowWeRanIt() {
                 animate={seen ? { r: [80, 112], opacity: [0.6, 0] } : {}}
                 transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
               />
-              <image href="/images/brand/geek-room-logo-dark.png" x={cx - 52} y={cy - 60} width={104} height={104} />
+              <image href={asset("/images/brand/geek-room-logo-dark.png")} x={cx - 52} y={cy - 60} width={104} height={104} />
               <text x={cx} y={cy + 52} textAnchor="middle" fill="var(--orange)" className="font-mono text-[11px] tracking-[0.12em] uppercase">
                 community
               </text>

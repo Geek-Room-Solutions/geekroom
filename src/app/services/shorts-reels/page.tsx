@@ -3,6 +3,7 @@ import Image from "next/image";
 import ServiceDetail from "@/components/services/ServiceDetail";
 import { getService } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
+import { asset } from "@/lib/asset";
 
 const service = getService("shorts-reels");
 
@@ -20,9 +21,9 @@ export default function Page() {
       showcase={
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
           {[
-            { src: "/images/services/short-ai-explainer.webp", label: "AI explainers" },
+            { src: asset("/images/services/short-ai-explainer.webp"), label: "AI explainers" },
             { src: null, label: "Yours next" },
-            { src: "/images/services/short-product-explainer.webp", label: "Product explainers" },
+            { src: asset("/images/services/short-product-explainer.webp"), label: "Product explainers" },
           ].map((p) => (
             <figure key={p.label} className="text-center">
               <div className="relative aspect-[9/16] overflow-hidden rounded-[1.5rem] border-[5px] border-ink-3 bg-ink-2">

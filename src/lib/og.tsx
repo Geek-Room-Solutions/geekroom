@@ -47,10 +47,12 @@ function loadFonts() {
   return fontsPromise;
 }
 
-/** Read an image from /public and return it as a PNG data URL (the renderer can't decode WebP). */
+/** Load an image (from CloudFront, or /public for a relative path) as a PNG data URL (the renderer can't decode WebP). */
 export async function publicImage(src: string, width = 900): Promise<string | null> {
   try {
-    const file = await readFile(path.join(process.cwd(), "public", src));
+    const file = /^https?:\/\//.test(src)
+      ? Buffer.from(await (await fetch(src, { signal: AbortSignal.timeout(8000) })).arrayBuffer())
+      : await readFile(path.join(process.cwd(), "public", src));
     // Vector logos are rasterized at high density so they stay sharp when scaled up
     const input = src.endsWith(".svg") ? sharp(file, { density: 1200 }) : sharp(file);
     const png = await input.resize({ width, withoutEnlargement: !src.endsWith(".svg") }).png().toBuffer();
