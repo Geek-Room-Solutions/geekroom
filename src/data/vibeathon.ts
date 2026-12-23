@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 // Copy and figures for the Vibe-a-thon case study.
 // Sources, claim by claim, are in the case study repo (github.com/Sanidhya14321/synapseiq-case-study, research/hackathon.md). Headline reach numbers (participants, projects,
 // countries) were supplied by the organisers; everything about the finalists and winners comes from the
@@ -7,10 +8,10 @@ export const EVENT = "Vibe-a-thon 1.0";
 
 // Pictures, each from a public source and credited on the page where it appears.
 export const media = {
-  poster: { src: "/images/case-studies/vibe-a-thon-luma-poster.webp", alt: "The Vibe-a-thon poster: 7-day online hackathon, 2nd Brain Labs with Geek Room, $1,000 prize pool", credit: "Event poster · Luma", creditHref: "https://luma.com/k1fova8c" },
-  barnaby: { src: "/images/case-studies/vibe-a-thon-barnaby.webp", alt: "Barnaby's demo video: the Spokes & Sprockets 2009 back office, titled That time I got summoned into a bike shop's 2009 back office", credit: "Barnaby demo video · ImTani/barnaby-vibe-a-thon (MIT)", creditHref: "https://github.com/ImTani/barnaby-vibe-a-thon", href: "https://youtu.be/nhG8BF6nd-A" },
-  emailchrono: { src: "/images/case-studies/vibe-a-thon-emailchrono.webp", alt: "EmailChrono's demo video: the Synapse-generated review_chronology server importing six app functions, captioned Six app functions. One tool for the agent.", credit: "EmailChrono demo video · YouTube", creditHref: "https://youtu.be/YON6IeKy1Vw", href: "https://youtu.be/YON6IeKy1Vw", play: true },
-  synapseiq: { src: "/images/case-studies/vibe-a-thon-synapseiq.webp", alt: "SynapseIQ tracing a number to its source: the table, the Synapse call and the access applied", credit: "SynapseIQ screenshot · Sanidhya14321/synapseiq (MIT)", creditHref: "https://github.com/Sanidhya14321/synapseiq/tree/main/docs/demo/media" },
+  poster: { src: asset("/images/case-studies/vibe-a-thon-luma-poster.webp"), alt: "The Vibe-a-thon poster: 7-day online hackathon, 2nd Brain Labs with Geek Room, $1,000 prize pool", credit: "Event poster · Luma", creditHref: "https://luma.com/k1fova8c" },
+  barnaby: { src: asset("/images/case-studies/vibe-a-thon-barnaby.webp"), alt: "Barnaby's demo video: the Spokes & Sprockets 2009 back office, titled That time I got summoned into a bike shop's 2009 back office", credit: "Barnaby demo video · ImTani/barnaby-vibe-a-thon (MIT)", creditHref: "https://github.com/ImTani/barnaby-vibe-a-thon", href: "https://youtu.be/nhG8BF6nd-A" },
+  emailchrono: { src: asset("/images/case-studies/vibe-a-thon-emailchrono.webp"), alt: "EmailChrono's demo video: the Synapse-generated review_chronology server importing six app functions, captioned Six app functions. One tool for the agent.", credit: "EmailChrono demo video · YouTube", creditHref: "https://youtu.be/YON6IeKy1Vw", href: "https://youtu.be/YON6IeKy1Vw", play: true },
+  synapseiq: { src: asset("/images/case-studies/vibe-a-thon-synapseiq.webp"), alt: "SynapseIQ tracing a number to its source: the table, the Synapse call and the access applied", credit: "SynapseIQ screenshot · Sanidhya14321/synapseiq (MIT)", creditHref: "https://github.com/Sanidhya14321/synapseiq/tree/main/docs/demo/media" },
 };
 
 export const meta = {

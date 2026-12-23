@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 /**
  * Case studies: partner campaigns we've run, told as challenge → what we did → results.
  */
@@ -36,15 +37,15 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "seven-initiatives-one-quarter",
     client: "14 partner companies",
-    logo: "/images/brand/geek-room-badge.png",
+    logo: asset("/images/brand/geek-room-badge.png"),
     category: "Quarter in review",
     title: "Seven initiatives, one quarter, none dropped",
     summary:
       "In one quarter we ran seven developer growth programs for 14 companies at the same time: global build challenges, flagship hackathons across India and organic developer marketing. Here is what ran and how we kept all seven on track.",
     services: ["Hackathons", "Developer marketing", "GitHub & Reddit marketing", "Developer feedback", "Content"],
     date: "Oct – Dec 2026",
-    image: "/images/case-studies/quarter-in-review-poster.webp",
-    preview: "/images/case-studies/quarter-in-review-poster-square.jpg",
+    image: asset("/images/case-studies/quarter-in-review-poster.webp"),
+    preview: asset("/images/case-studies/quarter-in-review-poster-square.jpg"),
     challenge: [
       "Fourteen partner companies each wanted their own program this quarter, and each wanted it live now. Some needed builders from around the world using their product, some needed reach across India, and some needed developers to find and star their repos.",
       "Running seven initiatives in parallel usually means something slips: a partner gets less attention, promotion runs late, or the wrap-up never arrives. The goal was to run all seven at full quality, with each partner getting the same care as if they were the only one.",
@@ -114,7 +115,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "vibe-a-thon",
     client: "2nd Brain Labs",
-    logo: "/images/brand/geek-room-badge.png",
+    logo: asset("/images/brand/geek-room-badge.png"),
     category: "Hackathon",
     title: "Vibe-a-thon: 300+ participants in a week, building on Synapse",
     shortTitle: "Vibe-a-thon: 300+ participants in a week",
@@ -122,8 +123,8 @@ export const caseStudies: CaseStudy[] = [
       "In November we ran a week-long online hackathon with 2nd Brain Labs. 300+ people from 30+ countries signed up within a week, 60+ projects came in, and 14 finalists presented live. Here is how far it reached, what came out of it, and what the three winners built.",
     services: ["Hackathons", "Community", "Developer feedback"],
     date: "Nov – Dec 2026",
-    image: "/images/case-studies/vibe-a-thon-poster.webp",
-    preview: "/images/case-studies/vibe-a-thon-poster-square.jpg",
+    image: asset("/images/case-studies/vibe-a-thon-poster.webp"),
+    preview: asset("/images/case-studies/vibe-a-thon-poster-square.jpg"),
     links: [{ href: "https://luma.com/k1fova8c", label: "Event page", external: true }],
     challenge: [
       "2nd Brain Labs wanted builders to put the Synapse CLI to work on code that already exists, and to build AI products a business could use, in seven days.",
@@ -145,7 +146,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "infer-a-thon",
     client: "Superlinked",
-    logo: "/images/brand/geek-room-badge.png",
+    logo: asset("/images/brand/geek-room-badge.png"),
     category: "Hackathon",
     title: "Infer-a-thon: 1,262 registrations from 30+ countries, building agents on small models",
     shortTitle: "Infer-a-thon: 1,262 registrations from 30+ countries",
@@ -153,8 +154,8 @@ export const caseStudies: CaseStudy[] = [
       "In December we ran a global agentic AI hackathon with Superlinked. 1,262 people from 30+ countries registered, builders got $12,000 in Kiro and SIE credits, and twelve finalists built agents on Superlinked's Inference Engine. Here is what we gave builders, what came out of it, and what the two track winners built.",
     services: ["Hackathons", "Community", "Developer feedback"],
     date: "Dec 2026",
-    image: "/images/case-studies/infer-a-thon-poster.webp",
-    preview: "/images/case-studies/infer-a-thon-poster-square.jpg",
+    image: asset("/images/case-studies/infer-a-thon-poster.webp"),
+    preview: asset("/images/case-studies/infer-a-thon-poster-square.jpg"),
     links: [{ href: "https://luma.com/f7ef30j2", label: "Event page", external: true }],
     challenge: [
       "Superlinked wanted builders to put small open models on its Inference Engine (SIE) to work inside real agents, for Indian business workflows and for engineering work, in seven days.",

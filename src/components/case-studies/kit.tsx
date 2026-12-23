@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
 import PartnerMark from "@/components/partners/PartnerMark";
 import { directory } from "@/data/partners";
+import { asset } from "@/lib/asset";
 
 /**
  * Shared pieces for the bespoke, animated case study layouts:
@@ -14,9 +15,9 @@ export const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** Partners that aren't in the directory yet */
 const extraPartners: Record<string, { logo?: string; mark?: boolean; invert?: boolean }> = {
-  GraftCode: { logo: "/images/partners/graftcode.png", mark: true },
-  Wayzyy: { logo: "/images/partners/wayzyy.svg", mark: true },
-  "Lungoor Notes": { logo: "/images/partners/lungoor-notes.png", mark: true },
+  GraftCode: { logo: asset("/images/partners/graftcode.png"), mark: true },
+  Wayzyy: { logo: asset("/images/partners/wayzyy.svg"), mark: true },
+  "Lungoor Notes": { logo: asset("/images/partners/lungoor-notes.png"), mark: true },
 };
 const aliases: Record<string, string> = { Omnidimension: "OmniDimension", AWS: "Amazon Web Services" };
 

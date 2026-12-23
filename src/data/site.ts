@@ -1,5 +1,6 @@
 import { eventKinds, events, inKind, kindSlug } from "@/data/events";
 import { stat, totals } from "@/data/stats";
+import { asset } from "@/lib/asset";
 
 export const site = {
   name: "Geek Room",
@@ -78,29 +79,29 @@ export const footerColumns: { title: string; links: FooterLink[] }[] = [
 ];
 
 export const heroImages = [
-  { src: "/images/hero/hero-3.jpg", className: "left-[8%] top-[16%] w-[16%] aspect-[227/158]" },
-  { src: "/images/hero/hero-1.jpg", className: "left-[38%] top-[12%] w-[18%] aspect-[263/315]" },
-  { src: "/images/hero/hero-2.jpg", className: "right-[2%] top-[14.5%] w-[17.5%] aspect-[252/188]" },
-  { src: "/images/hero/hero-5.jpg", className: "left-[2%] top-[54.5%] w-[19%] aspect-[274/205]" },
-  { src: "/images/hero/hero-4.jpg", className: "right-[2%] top-[51%] w-[19%] aspect-[278/207]" },
-  { src: "/images/hero/hero-6.jpg", className: "left-[40%] top-[73%] w-[21%] aspect-[301/209]" },
+  { src: asset("/images/hero/hero-3.jpg"), className: "left-[8%] top-[16%] w-[16%] aspect-[227/158]" },
+  { src: asset("/images/hero/hero-1.jpg"), className: "left-[38%] top-[12%] w-[18%] aspect-[263/315]" },
+  { src: asset("/images/hero/hero-2.jpg"), className: "right-[2%] top-[14.5%] w-[17.5%] aspect-[252/188]" },
+  { src: asset("/images/hero/hero-5.jpg"), className: "left-[2%] top-[54.5%] w-[19%] aspect-[274/205]" },
+  { src: asset("/images/hero/hero-4.jpg"), className: "right-[2%] top-[51%] w-[19%] aspect-[278/207]" },
+  { src: asset("/images/hero/hero-6.jpg"), className: "left-[40%] top-[73%] w-[21%] aspect-[301/209]" },
 ];
 
 export const features = [
   {
     title: `Join ${stat.builders} builders`,
     body: `Be part of a global network of ${stat.builders} developers, founders, engineers and students who hack, build and grow together: online from anywhere, and in person at partner offices.`,
-    image: "/images/home/developers.jpg",
+    image: asset("/images/home/developers.jpg"),
   },
   {
     title: "Geek Room hackathons are a safe space to learn",
     body: "Our hackathons are built for learning, connecting and growing alongside your peers. Building in public is the way forward.",
-    image: "/images/home/safe-space.jpg",
+    image: asset("/images/home/safe-space.jpg"),
   },
   {
     title: "Network with the best people in industry",
     body: `Every Geek Room event is a chance to meet, talk to and learn from people across the industry. We've hosted finales at Microsoft, Mastercard and Paytm, partnered with ${stat.partners} companies including GitHub, Groq, Qdrant, Pathway and Vapi, and our builders come from ${stat.companies} companies.`,
-    image: "/images/home/network.jpg",
+    image: asset("/images/home/network.jpg"),
   },
 ];
 
@@ -116,17 +117,17 @@ export type Partner = {
 };
 
 export const partners: Partner[] = [
-  { name: "GitHub", logo: "/images/partners/github.png", col: 1, row: 2, big: true },
-  { name: "Vapi", logo: "/images/partners/vapi.png", col: 6, row: 1, story: { event: "HackBLR", href: "/event/hackblr1", detail: "Partnered HackBLR, with tracks across voice AI and more" } },
-  { name: "Groq", logo: "/images/partners/groq.png", col: 3, row: 2, story: { event: "Code Kshetra 2.0", href: "/event/ck2.0", detail: "Powered 14,500+ applications for 150 spots" } },
-  { name: "Mastercard", logo: "/images/partners/mastercard.png", col: 4, row: 2, story: { event: "Code Cubicle 3.0", href: "/event/cc3.0", detail: "Our first exclusive hackathon, at the Gurugram office" } },
-  { name: "Qdrant", logo: "/images/partners/qdrant.png", col: 5, row: 2, story: { event: "HackBLR", href: "/event/hackblr1", detail: "Partnered 1,500+ builders in one room in Bengaluru" } },
-  { name: "OmniDimension", logo: "/images/partners/omnidimension.png", col: 6, row: 2, story: { event: "Vibe-a-thon 2.0", href: "/event/vibeathon2", detail: "Set live surprise problem statements for the room" } },
-  { name: "Pathway", logo: "/images/partners/pathway.png", col: 3, row: 3, story: { event: "Code Kshetra 2.0", href: "/event/ck2.0", detail: "Backed one of North India's biggest hackathons" } },
-  { name: "Battery Smart", logo: "/images/partners/battery-smart.png", col: 5, row: 3, story: { event: "HackSmart", href: "/event/hacksmart-2", detail: "Two editions of a hiring hackathon with pre-placement interviews" } },
-  { name: "NordVPN", logo: "/images/partners/nordvpn.png", col: 7, row: 3 },
-  { name: "Major League Hacking", logo: "/images/partners/mlh.png", col: 4, row: 4, story: { event: "HackBLR", href: "/event/hackblr1", detail: "HackBLR ran as MLH HackDays, and Code Kshetra 2.0 as an MLH season event" } },
-  { name: "Bolt", logo: "/images/partners/bolt.png", col: 6, row: 4 },
+  { name: "GitHub", logo: asset("/images/partners/github.png"), col: 1, row: 2, big: true },
+  { name: "Vapi", logo: asset("/images/partners/vapi.png"), col: 6, row: 1, story: { event: "HackBLR", href: "/event/hackblr1", detail: "Partnered HackBLR, with tracks across voice AI and more" } },
+  { name: "Groq", logo: asset("/images/partners/groq.png"), col: 3, row: 2, story: { event: "Code Kshetra 2.0", href: "/event/ck2.0", detail: "Powered 14,500+ applications for 150 spots" } },
+  { name: "Mastercard", logo: asset("/images/partners/mastercard.png"), col: 4, row: 2, story: { event: "Code Cubicle 3.0", href: "/event/cc3.0", detail: "Our first exclusive hackathon, at the Gurugram office" } },
+  { name: "Qdrant", logo: asset("/images/partners/qdrant.png"), col: 5, row: 2, story: { event: "HackBLR", href: "/event/hackblr1", detail: "Partnered 1,500+ builders in one room in Bengaluru" } },
+  { name: "OmniDimension", logo: asset("/images/partners/omnidimension.png"), col: 6, row: 2, story: { event: "Vibe-a-thon 2.0", href: "/event/vibeathon2", detail: "Set live surprise problem statements for the room" } },
+  { name: "Pathway", logo: asset("/images/partners/pathway.png"), col: 3, row: 3, story: { event: "Code Kshetra 2.0", href: "/event/ck2.0", detail: "Backed one of North India's biggest hackathons" } },
+  { name: "Battery Smart", logo: asset("/images/partners/battery-smart.png"), col: 5, row: 3, story: { event: "HackSmart", href: "/event/hacksmart-2", detail: "Two editions of a hiring hackathon with pre-placement interviews" } },
+  { name: "NordVPN", logo: asset("/images/partners/nordvpn.png"), col: 7, row: 3 },
+  { name: "Major League Hacking", logo: asset("/images/partners/mlh.png"), col: 4, row: 4, story: { event: "HackBLR", href: "/event/hackblr1", detail: "HackBLR ran as MLH HackDays, and Code Kshetra 2.0 as an MLH season event" } },
+  { name: "Bolt", logo: asset("/images/partners/bolt.png"), col: 6, row: 4 },
 ];
 
 /** Home "Work with us" cards: the three pillars of the Developer Growth Package */
@@ -163,31 +164,31 @@ export const speakers: Person[] = [
   {
     name: "Samyam Bhutani",
     role: "Partner Engineer @ Meta",
-    image: "/images/speakers/samyam-bhutani.png",
+    image: asset("/images/speakers/samyam-bhutani.png"),
     linkedin: "https://linkedin.com/in/sanyambhutani",
   },
   {
     name: "Nishchay Dhankar",
     role: "Founding Engineer @ Nace AI",
-    image: "/images/speakers/nishchay-dhankar.jpg",
+    image: asset("/images/speakers/nishchay-dhankar.jpg"),
     linkedin: "https://linkedin.com/in/nischaydnk/",
   },
   {
     name: "Ayon Roy",
     role: "Executive Data Scientist @ NielsenIQ",
-    image: "/images/speakers/ayon-roy.jpg",
+    image: asset("/images/speakers/ayon-roy.jpg"),
     linkedin: "https://www.linkedin.com/in/ayon-roy/",
   },
   {
     name: "Manav Gupta",
     role: "aka TensorBoy",
-    image: "/images/speakers/manav-gupta.jpeg",
+    image: asset("/images/speakers/manav-gupta.jpeg"),
     linkedin: "https://www.linkedin.com/in/--manav-gupta--/",
   },
   {
     name: "Sonu Kumar",
     role: "Founder @ AI Anytime",
-    image: "/images/speakers/sonu-kumar.png",
+    image: asset("/images/speakers/sonu-kumar.png"),
     linkedin: "https://www.linkedin.com/in/sonukr0/",
   },
 ];
@@ -197,70 +198,70 @@ export const team: Person[] = [
   {
     name: "Manas Chopra",
     role: "",
-    image: "/images/team/manas.jpg",
+    image: asset("/images/team/manas.jpg"),
     linkedin: "https://www.linkedin.com/in/themanasai/",
     x: "https://x.com/themanasai",
   },
   {
     name: "Deepti Rawat",
     role: "",
-    image: "/images/team/deepti.jpg",
+    image: asset("/images/team/deepti.jpg"),
     linkedin: "https://www.linkedin.com/in/the-deepti/",
     x: "https://x.com/Deepsiick",
   },
   {
     name: "Akshay Kumar Sharma",
     role: "",
-    image: "/images/team/akshay.jpg",
+    image: asset("/images/team/akshay.jpg"),
     linkedin: "https://www.linkedin.com/in/akshay-kumar-sharma-devvoyager/",
     x: "https://x.com/cappybaradeploy",
   },
   {
     name: "Jagriti Rai",
     role: "",
-    image: "/images/team/jagriti.jpg",
+    image: asset("/images/team/jagriti.jpg"),
     linkedin: "https://www.linkedin.com/in/jagriti-rai-379452335/",
     x: "https://x.com/jagritiwth",
   },
   {
     name: "Naman Dadhich",
     role: "",
-    image: "/images/team/naman.jpg",
+    image: asset("/images/team/naman.jpg"),
     linkedin: "https://www.linkedin.com/in/namannn04/",
     x: "https://x.com/namannn04",
   },
   {
     name: "Sanidhya Vats",
     role: "",
-    image: "/images/team/sandy.jpg",
+    image: asset("/images/team/sandy.jpg"),
     linkedin: "https://www.linkedin.com/in/sanidhya-vats",
     x: "https://x.com/vats_sanidhya",
   },
   {
     name: "Nevin Bali",
     role: "",
-    image: "/images/team/bali.jpg",
+    image: asset("/images/team/bali.jpg"),
     linkedin: "https://www.linkedin.com/in/nevinbali1012",
     x: "https://x.com/nevvv_devvv",
   },
   {
     name: "Tushar Teotia",
     role: "",
-    image: "/images/team/tushar.jpg",
+    image: asset("/images/team/tushar.jpg"),
     linkedin: "https://www.linkedin.com/in/tusharteotia/",
     x: "https://x.com/DegenerateUSER_",
   },
   {
     name: "Arpit Singh",
     role: "",
-    image: "/images/team/arpit.jpg",
+    image: asset("/images/team/arpit.jpg"),
     linkedin: "https://www.linkedin.com/in/arpit-singh08/",
     x: "https://x.com/Arpit_singh08",
   },
   {
     name: "Ishaan Vats",
     role: "",
-    image: "/images/team/ishaan.jpg",
+    image: asset("/images/team/ishaan.jpg"),
     linkedin: "https://www.linkedin.com/in/ishaanvats74/",
     x: "https://x.com/IshaanVats74",
   },
@@ -351,25 +352,25 @@ export const corporateTestimonials: Testimonial[] = [
   {
     name: "Ankur Arora",
     role: "Vice President, Mastercard AI Garage",
-    image: "/images/testimonials/ankur-arora.jpg",
+    image: asset("/images/testimonials/ankur-arora.jpg"),
     quote: "The execution was top-notch. The Geek Room team maintains a genuinely high standard of quality across every part of the event.",
   },
   {
     name: "Siddharth Chugh",
     role: "Azure Engineer, Microsoft",
-    image: "/images/testimonials/siddharth-chugh.jpg",
+    image: asset("/images/testimonials/siddharth-chugh.jpg"),
     quote: "The innovation is what makes Geek Room different from other organisers. The sense of belonging among participants and the connections they build are unmatched.",
   },
   {
     name: "Abhijit Kar",
     role: "Professor, PhysicsWallah",
-    image: "/images/testimonials/abhijit-kar.jpg",
+    image: asset("/images/testimonials/abhijit-kar.jpg"),
     quote: "They manage hackathons really well. I've been part of several hackathons, but Geek Room's organisation is commendable.",
   },
   {
     name: "Swapnoneel Saha",
     role: "GTM Engineer, Bifrost (by Maxim AI)",
-    image: "/images/testimonials/swapnoneel-saha.jpg",
+    image: asset("/images/testimonials/swapnoneel-saha.jpg"),
     quote: "Partnering with Geek Room for our hackathon was a fantastic experience. They handled the entire execution seamlessly, stayed open to feedback at every step, and were super responsive throughout.",
   },
 ];
@@ -387,10 +388,10 @@ export const pillars = ["Learn", "Connect", "Grow", "Build in public", "Ship", "
 
 /** Community partners: shown on the home page and on events that opt in via `communityPartners` */
 export const communityPartners = [
-  { name: "W3V", url: "https://web3voyager.com", logo: "/images/partners/w3v.png" },
-  { name: "BangPypers", url: "https://bangpypers.github.io", logo: "/images/partners/bangpypers.svg", height: "h-[4.5rem]" },
-  { name: "Sangram AI", url: "https://www.linkedin.com/company/sangram-ai/", logo: "/images/partners/sangram-ai.png", height: "h-14" },
+  { name: "W3V", url: "https://web3voyager.com", logo: asset("/images/partners/w3v.png") },
+  { name: "BangPypers", url: "https://bangpypers.github.io", logo: asset("/images/partners/bangpypers.svg"), height: "h-[4.5rem]" },
+  { name: "Sangram AI", url: "https://www.linkedin.com/company/sangram-ai/", logo: asset("/images/partners/sangram-ai.png"), height: "h-14" },
   // Internal: opens our own page about Wayzyy
-  { name: "Wayzyy", url: "/partners/wayzyy", logo: "/images/partners/wayzyy.svg", wordmark: true },
-  { name: "Lungoor Notes", url: "https://lungoor.ai", logo: "/images/partners/lungoor.png", wordmark: true },
+  { name: "Wayzyy", url: "/partners/wayzyy", logo: asset("/images/partners/wayzyy.svg"), wordmark: true },
+  { name: "Lungoor Notes", url: "https://lungoor.ai", logo: asset("/images/partners/lungoor.png"), wordmark: true },
 ];

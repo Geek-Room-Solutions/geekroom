@@ -1,4 +1,5 @@
 import { renderOg } from "@/lib/og";
+import { asset } from "@/lib/asset";
 
 export const alt = "Wayzyy, a Geek Room community partner";
 export const size = { width: 2400, height: 1260 };
@@ -9,6 +10,6 @@ export default function Image() {
     eyebrow: "Community partner",
     title: "Wayzyy",
     subtitle: "Verified stays across India, one all-in price, and hosts who keep 100% of their rate.",
-    image: "/images/partners/wayzyy.svg",
+    image: asset("/images/partners/wayzyy.svg"),
   });
 }

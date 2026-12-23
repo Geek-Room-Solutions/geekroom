@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 // Copy and figures for the Infer-a-thon case study.
 // Sources, claim by claim, are in the author's research notes (not in this repo). Event facts come from the Luma page and
 // geekroom.co.in/event/infer-a-thon; credits and the country count were supplied by the organisers; everything about the finalists and
@@ -19,13 +20,13 @@ export const meta = {
 // Pictures, each from a public source and credited on the page where it appears.
 export const media = {
   poster: {
-    src: "/images/case-studies/infer-a-thon-luma-poster.webp",
+    src: asset("/images/case-studies/infer-a-thon-luma-poster.webp"),
     alt: "The Infer-a-thon poster: a global agentic AI hackathon by Geek Room with Superlinked, ₹1.5 lakh+ prize pool",
     credit: "Event poster · Luma",
     creditHref: "https://luma.com/f7ef30j2",
   },
   landmark: {
-    src: "/images/case-studies/infer-a-thon-landmark.webp",
+    src: asset("/images/case-studies/infer-a-thon-landmark.webp"),
     alt: "Landmark's fix-first list, ranking accessibility problems by the user journey they block, such as a nameless Pay button blocking checkout",
     credit: "Landmark screenshot · mihirphalke1/Infer-a-Thon (MIT)",
     creditHref: "https://github.com/mihirphalke1/Infer-a-Thon/tree/main/evaluation/evidence",
