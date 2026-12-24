@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Live event banners from Spaces (its site and upload CDN).
   images: {
+    // Vercel Hobby allows 5,000 image transformations a month; images are already sized on CloudFront.
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "spaces.geekroom.co.in" },
       { protocol: "https", hostname: "d4808twzxm8g1.cloudfront.net" },
