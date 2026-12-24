@@ -86,11 +86,12 @@ export const rubric = [
   { name: "Presentation and docs", points: 10 },
 ];
 
-export const rounds = [
+// Recordings of the two live rounds, from Geek Room's YouTube channel.
+export const rounds: { date: string; title: string; text: string; video?: string }[] = [
   { date: "4 Nov", title: "Registration opens", text: "300+ participants sign up in the first week." },
   { date: "15 Nov", title: "Registration closes", text: "Participants build online, wherever they are." },
-  { date: "8 Dec", title: "Round 1, 6:00 PM IST", text: "The first seven finalists present to the judges." },
-  { date: "9 Dec", title: "Round 2, 6:00 PM IST", text: "The other seven present, and the judges pick the winners." },
+  { date: "8 Dec", title: "Round 1, 6:00 PM IST", text: "The first seven finalists present to the judges.", video: "https://www.youtube.com/watch?v=z1_4SX8y_ew" },
+  { date: "9 Dec", title: "Round 2, 6:00 PM IST", text: "The other seven present, and the judges pick the winners.", video: "https://www.youtube.com/watch?v=bF4pzusrqmw" },
 ];
 
 // ---------------------------------------------------------------- 06 Finalists

@@ -2,6 +2,7 @@
 
 import Rubric from "./figures/Rubric";
 import { GrowBar, Reveal, Section, SectionHeading } from "@/components/case-studies/shared/ui";
+import WatchLink from "@/components/case-studies/shared/WatchLink";
 import { rounds, rubric } from "@/data/vibeathon";
 
 
@@ -43,6 +44,7 @@ export default function Judging() {
               <p className="label mt-[1rem] uppercase">{r.date}</p>
               <p className="mt-[0.382rem] font-display text-[1.272rem]/[1.5] leading-tight font-bold [font-stretch:90%]">{r.title}</p>
               <p className="mt-[0.382rem] text-[1rem]/[1.618] leading-snug text-muted">{r.text}</p>
+              {r.video && <WatchLink href={r.video} />}
             </Reveal>
           ))}
         </ol>

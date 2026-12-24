@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import Funnel from "./figures/Funnel";
 import { Reveal, Section, SectionHeading, useReduced } from "@/components/case-studies/shared/ui";
+import WatchLink from "@/components/case-studies/shared/WatchLink";
 import { conversions, timeline } from "@/data/inferathon";
 import { IN_VIEW_MARGIN } from "@/components/case-studies/shared/config";
 
@@ -42,6 +43,7 @@ export default function Weeks() {
             <p className="label mt-[1rem] uppercase">{r.date}</p>
             <p className="mt-[0.382rem] font-display text-[1.272rem]/[1.5] leading-tight font-bold [font-stretch:90%]">{r.title}</p>
             <p className="mt-[0.382rem] text-[1rem]/[1.618] leading-snug text-muted">{r.text}</p>
+            {r.video && <WatchLink href={r.video} label="Watch the final" />}
           </motion.li>
         ))}
       </ol>
